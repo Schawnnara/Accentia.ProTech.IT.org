@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accentia ProTech IT // Next-Gen Code & Systems Repository</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050811;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #06b6d4;
+    }
+
+    body {
+      background-color: #050811;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: rgba(11, 16, 30, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.78) 0%, rgba(8, 12, 24, 0.9) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(34, 211, 238, 0.14);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 12px 32px -10px rgba(6, 182, 212, 0.25);
+    }
+
+    .cyber-grid {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(6, 182, 212, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.035) 1px, transparent 1px);
+    }
+
+    #preloader {
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #preloader.boot-complete {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-hex-spin {
+      animation: slowSpin 10s linear infinite;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- 1. CYBER-TECH BOOT PRELOADER                                          -->
+  <!-- ===================================================================== -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-[#04070f] flex flex-col items-center justify-center p-6">
+    <div class="absolute w-96 h-96 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+    <div class="absolute w-80 h-80 bg-emerald-500/10 rounded-full blur-[90px] translate-x-24 translate-y-16 pointer-events-none"></div>
+
+    <!-- Cyber-Hex Core Icon -->
+    <div class="relative w-24 h-24 mb-6 flex items-center justify-center">
+      <svg class="w-full h-full animate-hex-spin text-cyan-400/50" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1.5" stroke-dasharray="10 6" />
+        <polygon points="50,8 88,29 88,71 50,92 12,71 12,29" stroke="#10b981" stroke-width="1.8" />
+      </svg>
+      <div class="absolute inset-0 flex items-center justify-center">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-500 flex items-center justify-center shadow-[0_0_24px_rgba(6,182,212,0.55)]">
+          <span class="font-mono font-black text-slate-950 text-lg">AP</span>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="font-mono text-lg sm:text-xl font-bold tracking-[0.22em] text-white uppercase">
+      ACCENTIA <span class="text-cyan-400">PROTECH</span> IT
+    </h2>
+    <p class="font-mono text-[11px] text-slate-400 mt-1 mb-5 tracking-widest">REPOSITORY KERNEL // INITIALIZING</p>
+
+    <div class="w-full max-w-sm glass-panel rounded-2xl p-4 border border-cyan-500/20 mb-4">
+      <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2">
+        <span class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          BOOT_STREAM
+        </span>
+        <span id="boot-percent" class="text-cyan-400 font-bold">0%</span>
+      </div>
+      <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden mb-2.5 border border-slate-800">
+        <div id="boot-bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-100"></div>
+      </div>
+      <div id="boot-status-text" class="font-mono text-xs text-cyan-300 truncate">
+        &gt; Mounting neural storage vault...
+      </div>
+    </div>
+
+    <button id="bypass-boot-btn" type="button" class="font-mono text-xs text-slate-400 hover:text-cyan-300 px-3 py-1.5 rounded-lg border border-slate-800 hover:border-cyan-500/40 transition-colors cursor-pointer">
+      Bypass Sequence
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. INTERACTIVE NEURAL PARTICLE CANVAS & GRID                          -->
+  <!-- ===================================================================== -->
+  <canvas id="neural-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <div class="fixed inset-0 cyber-grid pointer-events-none z-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. STICKY TOP NAVIGATION HEADER                                       -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+
+        <!-- Brand Logo -->
+        <button type="button" data-nav="repositories" class="nav-trigger flex items-center gap-3 text-left group cursor-pointer shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 border border-cyan-500/40 group-hover:border-emerald-400 flex items-center justify-center shadow-[0_0_16px_rgba(6,182,212,0.2)] transition-all">
+            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+              <path d="M16 3L28 9.5V22.5L16 29L4 22.5V9.5L16 3Z" stroke="#22d3ee" stroke-width="2" />
+              <path d="M16 8.5L22.5 21H9.5L16 8.5Z" fill="url(#accentiaHexGrad)" />
+              <circle cx="16" cy="17" r="2" fill="#050811" />
+              <defs>
+                <linearGradient id="accentiaHexGrad" x1="9.5" y1="8.5" x2="22.5" y2="21" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#22d3ee" />
+                  <stop offset="1" stop-color="#10b981" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <div class="font-extrabold text-base sm:text-lg tracking-tight text-white leading-none">
+              Accentia <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">ProTech IT</span>
+            </div>
+            <div class="font-mono text-[10px] tracking-[0.2em] text-slate-400 mt-1">SYSTEMS REPOSITORY</div>
+          </div>
+        </button>
+
+        <!-- Desktop SPA Tabs -->
+        <nav class="hidden md:flex items-center gap-2 bg-slate-950/70 p-1.5 rounded-2xl border border-slate-800/80">
+          <button type="button" data-nav="repositories" class="nav-tab active px-4 py-2 rounded-xl text-xs font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 transition-all cursor-pointer">
+            Repositories
+          </button>
+          <button type="button" data-nav="about" class="nav-tab px-4 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white border border-transparent transition-all cursor-pointer">
+            About Us
+          </button>
+          <button type="button" data-nav="account" class="nav-tab px-4 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white border border-transparent transition-all cursor-pointer">
+            Account / Sign Up
+          </button>
+        </nav>
+
+        <!-- Right Controls: Logged-in Pill + New Repo CTA -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div id="nav-user-pill" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="nav-user-handle">@dev</span>
+            <button id="nav-logout-btn" type="button" title="Sign Out" class="ml-1 text-slate-400 hover:text-rose-400 cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+            </button>
+          </div>
+
+          <button id="open-new-repo-btn" type="button" class="px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:brightness-110 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-[0_0_20px_rgba(6,182,212,0.3)] transition-all cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>New Repo</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Mobile SPA Tabs -->
+      <div class="flex md:hidden items-center justify-around py-2 border-t border-slate-800/80 gap-1">
+        <button type="button" data-nav="repositories" class="nav-tab-mobile active flex-1 py-1.5 rounded-lg text-xs font-mono font-bold text-cyan-300 bg-cyan-500/10 text-center cursor-pointer">
+          Repositories
+        </button>
+        <button type="button" data-nav="about" class="nav-tab-mobile flex-1 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 text-center cursor-pointer">
+          About Us
+        </button>
+        <button type="button" data-nav="account" class="nav-tab-mobile flex-1 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 text-center cursor-pointer">
+          Account
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 4. MAIN APPLICATION VIEWS                                             -->
+  <!-- ===================================================================== -->
+  <main class="relative z-10 flex-1">
+
+    <!-- =================================================================== -->
+    <!-- VIEW A: REPOSITORIES EXPLORER                                       -->
+    <!-- =================================================================== -->
+    <section id="view-repositories" class="spa-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+      <!-- Hero Header -->
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border border-cyan-500/30 mb-5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span class="font-mono text-xs text-cyan-300">ACCENTIA MESH v4.9 // ZERO-TRUST REPOSITORY GRID</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white mb-4">
+          High-Velocity Code &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">Systems Architecture</span>
+        </h1>
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          Explore verified modules, neural compute kernels, cloud orchestration engines, and zero-trust security toolkits engineered by Accentia ProTech IT.
+        </p>
+      </div>
+
+      <!-- Telemetry Bar -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="glass-panel rounded-2xl p-4 border-l-2 border-l-cyan-400">
+          <div class="font-mono text-[11px] text-slate-400">INDEXED REPOS</div>
+          <div id="metric-repo-count" class="text-2xl font-black font-mono text-white mt-1">6</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-4 border-l-2 border-l-emerald-400">
+          <div class="font-mono text-[11px] text-slate-400">TOTAL STARS</div>
+          <div id="metric-star-count" class="text-2xl font-black font-mono text-emerald-400 mt-1">0</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-4 border-l-2 border-l-violet-400">
+          <div class="font-mono text-[11px] text-slate-400">EDGE LATENCY</div>
+          <div class="text-2xl font-black font-mono text-white mt-1">11.4 ms</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-4 border-l-2 border-l-amber-400">
+          <div class="font-mono text-[11px] text-slate-400">SECURITY AUDIT</div>
+          <div class="text-2xl font-black font-mono text-cyan-300 mt-1">0 CVEs</div>
+        </div>
+      </div>
+
+      <!-- Search, Sector Filters & Sort Controls -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 mb-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <!-- Search Input -->
+          <div class="relative flex-1 max-w-md">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              id="repo-search-input"
+              type="text"
+              placeholder="Search repositories, languages, or tags..."
+              class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none"
+            />
+          </div>
+
+          <!-- Sort Dropdown -->
+          <div class="flex items-center gap-2 self-end lg:self-auto">
+            <label for="repo-sort-select" class="font-mono text-xs text-slate-400">SORT:</label>
+            <select id="repo-sort-select" class="bg-slate-950 border border-slate-700 text-slate-200 text-xs font-mono rounded-xl px-3 py-2.5 focus:outline-none focus:border-cyan-400 cursor-pointer">
+              <option value="stars">Most Starred</option>
+              <option value="forks">Most Forked</option>
+              <option value="newest">Newest First</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Sector Filter Pills -->
+        <div id="sector-pills" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <button type="button" data-sector="All" class="sector-pill active px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold bg-cyan-500 text-slate-950 whitespace-nowrap cursor-pointer">
+            All
+          </button>
+          <button type="button" data-sector="AI & Neural" class="sector-pill px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-slate-900 text-slate-300 hover:text-white border border-slate-800 whitespace-nowrap cursor-pointer">
+            AI &amp; Neural
+          </button>
+          <button type="button" data-sector="Cloud Infra" class="sector-pill px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-slate-900 text-slate-300 hover:text-white border border-slate-800 whitespace-nowrap cursor-pointer">
+            Cloud Infra
+          </button>
+          <button type="button" data-sector="Cybersecurity" class="sector-pill px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-slate-900 text-slate-300 hover:text-white border border-slate-800 whitespace-nowrap cursor-pointer">
+            Cybersecurity
+          </button>
+          <button type="button" data-sector="Web3 & Systems" class="sector-pill px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-slate-900 text-slate-300 hover:text-white border border-slate-800 whitespace-nowrap cursor-pointer">
+            Web3 &amp; Systems
+          </button>
+        </div>
+      </div>
+
+      <!-- Results Count -->
+      <div class="flex items-center justify-between mb-4 px-1">
+        <span class="font-mono text-xs text-slate-400">
+          SHOWING <strong id="filtered-count" class="text-cyan-400">0</strong> VERIFIED REPOSITORIES
+        </span>
+        <button id="clear-filters-btn" type="button" class="hidden font-mono text-xs text-rose-400 hover:underline cursor-pointer">
+          Reset Filters
+        </button>
+      </div>
+
+      <!-- Repository Cards Grid -->
+      <div id="repo-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Empty Search State -->
+      <div id="repo-empty-state" class="hidden glass-panel rounded-3xl p-12 text-center my-6">
+        <h3 class="text-lg font-bold text-white mb-2">No Repositories Matched Your Query</h3>
+        <p class="text-slate-400 text-sm mb-5">Try adjusting your search keywords or switching back to all sectors.</p>
+        <button id="empty-reset-btn" type="button" class="px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 font-mono font-bold text-xs cursor-pointer">
+          Show All Repositories
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW B: ABOUT US & LEADERSHIP TEAM                                  -->
+    <!-- =================================================================== -->
+    <section id="view-about" class="spa-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+      <!-- Mission & Architecture Highlights -->
+      <div class="glass-panel rounded-3xl p-7 sm:p-10 border border-cyan-500/20 mb-12 relative overflow-hidden">
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-3xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-xs mb-4">
+            ABOUT ACCENTIA PROTECH IT
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight mb-4">
+            Engineering Resilient Systems &amp; Avant-Garde Digital Experiences
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+            Accentia ProTech IT unites low-latency distributed systems architecture, zero-trust cloud security, and expressive product design. Our repository platform empowers engineering teams to build, audit, and deploy deterministic software at global scale.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
+              <div class="font-mono text-xs text-cyan-400 font-bold mb-1">01 // ZERO-TRUST CORE</div>
+              <p class="text-xs text-slate-400">Cryptographically attested builds and deterministic artifact verification.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
+              <div class="font-mono text-xs text-emerald-400 font-bold mb-1">02 // NEURAL VELOCITY</div>
+              <p class="text-xs text-slate-400">High-throughput edge compute orchestration and real-time telemetry.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
+              <div class="font-mono text-xs text-violet-400 font-bold mb-1">03 // HUMAN-CENTRIC UX</div>
+              <p class="text-xs text-slate-400">Precision visual interfaces crafted for clarity and developer flow.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leadership & Creative Team Section -->
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="font-mono text-xs text-cyan-400 uppercase tracking-widest">// EXECUTIVE &amp; CREATIVE DIRECTORY</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Leadership &amp; Creative Team</h3>
+        </div>
+        <p class="font-mono text-xs text-slate-400">Click any portrait placeholder frame to preview a photo</p>
+      </div>
+
+      <!-- 4-Column Responsive Team Grid -->
+      <div id="team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW C: ACCOUNT / SIGN UP & DATA VAULT                              -->
+    <!-- =================================================================== -->
+    <section id="view-account" class="spa-view hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left 7 Cols: Sign Up / Log In Forms OR Active Profile -->
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 border border-cyan-500/25">
+
+          <!-- Auth Forms Wrapper -->
+          <div id="auth-forms-container">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-800">
+              <div>
+                <span class="font-mono text-[11px] text-cyan-400 uppercase tracking-widest">ACCENTIA IDENTITY</span>
+                <h2 id="auth-title" class="text-2xl font-black text-white mt-1">Create Developer Account</h2>
+              </div>
+              <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800 font-mono text-xs">
+                <button id="tab-signup-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-cyan-500 text-slate-950 font-bold cursor-pointer">
+                  Sign Up
+                </button>
+                <button id="tab-login-btn" type="button" class="px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white cursor-pointer">
+                  Log In
+                </button>
+              </div>
+            </div>
+
+            <!-- Sign Up Form -->
+            <form id="signup-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-mono text-xs text-slate-300 mb-1.5">FULL NAME *</label>
+                  <input id="signup-name" type="text" required placeholder="e.g. Jordan Vance" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block font-mono text-xs text-slate-300 mb-1.5">HANDLE *</label>
+                  <div class="relative">
+                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm text-cyan-400">@</span>
+                    <input id="signup-handle" type="text" required placeholder="jvance" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl pl-8 pr-4 py-2.5 text-sm font-mono text-white focus:outline-none" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-mono text-xs text-slate-300 mb-1.5">EMAIL ADDRESS *</label>
+                  <input id="signup-email" type="email" required placeholder="jordan@accentia.io" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block font-mono text-xs text-slate-300 mb-1.5">DISCIPLINE</label>
+                  <select id="signup-role" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-xs font-mono text-white focus:outline-none">
+                    <option value="Systems Architect">Systems Architect</option>
+                    <option value="Full-Stack Engineer">Full-Stack Engineer</option>
+                    <option value="Security Engineer">Security Engineer</option>
+                    <option value="UI/UX & Graphic Designer">UI/UX &amp; Graphic Designer</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-mono text-xs text-slate-300 mb-1.5">PASSWORD *</label>
+                <input id="signup-password" type="password" required minlength="6" placeholder="Minimum 6 characters" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm font-mono text-white focus:outline-none" />
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black font-mono text-xs sm:text-sm hover:brightness-110 transition-all cursor-pointer">
+                CREATE &amp; SAVE ACCOUNT
+              </button>
+            </form>
+
+            <!-- Log In Form -->
+            <form id="login-form" class="hidden space-y-4">
+              <div>
+                <label class="block font-mono text-xs text-slate-300 mb-1.5">EMAIL OR HANDLE *</label>
+                <input id="login-id" type="text" required placeholder="jordan@accentia.io or jvance" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm font-mono text-white focus:outline-none" />
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-slate-300 mb-1.5">PASSWORD *</label>
+                <input id="login-password" type="password" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm font-mono text-white focus:outline-none" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black font-mono text-xs sm:text-sm hover:brightness-110 transition-all cursor-pointer">
+                SIGN IN TO WORKSPACE
+              </button>
+            </form>
+          </div>
+
+          <!-- Logged-In Profile View -->
+          <div id="profile-container" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+              <div class="flex items-center gap-4">
+                <div id="profile-initials" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400 to-emerald-500 text-slate-950 font-mono font-black text-xl flex items-center justify-center">
+                  AP
+                </div>
+                <div>
+                  <h3 id="profile-name" class="text-xl font-bold text-white">Developer</h3>
+                  <p id="profile-handle-role" class="font-mono text-xs text-cyan-400 mt-0.5">@handle • Architect</p>
+                  <p id="profile-email" class="font-mono text-xs text-slate-400 mt-0.5">dev@accentia.io</p>
+                </div>
+              </div>
+              <button id="profile-signout-btn" type="button" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-mono text-xs font-bold cursor-pointer self-start">
+                Sign Out
+              </button>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950/90 border border-emerald-500/25 text-xs font-mono text-emerald-300">
+              ✓ Active session verified. All newly created repositories and starred items are automatically bound to your local vault.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Data Vault & Backup Controls -->
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-6 border border-emerald-500/25 space-y-5">
+          <div>
+            <div class="flex items-center gap-2 font-mono text-xs text-emerald-400 font-bold mb-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              LOCAL DATA VAULT
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Persistence &amp; Backup Controls</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Your accounts, active session, starred repositories, and custom repositories are automatically saved to <code class="text-cyan-300 font-mono">localStorage</code> so your data persists across reloads.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2 font-mono text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-400">Saved Users:</span>
+              <span id="vault-users-count" class="text-cyan-400 font-bold">0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Saved Repositories:</span>
+              <span id="vault-repos-count" class="text-emerald-400 font-bold">6</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Starred Items:</span>
+              <span id="vault-starred-count" class="text-amber-400 font-bold">0</span>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <button id="export-json-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 font-mono text-xs font-bold transition-all cursor-pointer">
+              Export Backup (.JSON)
+            </button>
+            <button id="reset-demo-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-rose-500/15 border border-slate-700 hover:border-rose-500/40 text-slate-300 hover:text-rose-300 font-mono text-xs font-semibold transition-all cursor-pointer">
+              Reset Demo Data
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 5. FOOTER                                                             -->
+  <!-- ===================================================================== -->
+  <footer class="relative z-10 border-t border-slate-800/80 bg-[#04070f]/90 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
+      <div>Accentia ProTech IT © 2026 // Distributed Systems &amp; Design Division</div>
+      <div class="flex items-center gap-2 text-emerald-400">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        ALL CLUSTER NODES ONLINE
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 6. REPOSITORY INSPECTOR MODAL                                         -->
+  <!-- ===================================================================== -->
+  <div id="inspector-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="glass-panel border border-cyan-500/30 rounded-3xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Header -->
+      <div class="px-6 py-4 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between gap-4">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h3 id="insp-repo-name" class="font-mono text-lg font-bold text-white truncate">repo-name</h3>
+            <span id="insp-repo-sector" class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-mono text-[11px]">Sector</span>
+          </div>
+          <p id="insp-repo-meta" class="font-mono text-xs text-slate-400 mt-0.5">Language • License</p>
+        </div>
+        <button id="close-inspector-btn" type="button" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 border border-slate-800 flex items-center justify-center cursor-pointer shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="px-6 pt-3 bg-slate-900/60 border-b border-slate-800 flex items-center gap-5 font-mono text-xs">
+        <button type="button" data-insp-tab="files" class="insp-tab-btn pb-3 border-b-2 border-cyan-400 text-cyan-400 font-bold cursor-pointer">
+          File Tree
+        </button>
+        <button type="button" data-insp-tab="readme" class="insp-tab-btn pb-3 border-b-2 border-transparent text-slate-400 hover:text-white cursor-pointer">
+          README.md
+        </button>
+        <button type="button" data-insp-tab="commits" class="insp-tab-btn pb-3 border-b-2 border-transparent text-slate-400 hover:text-white cursor-pointer">
+          Commit History
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 overflow-y-auto flex-1 space-y-5">
+        <!-- CLI Clone Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-slate-950 border border-slate-800">
+          <code id="insp-clone-text" class="font-mono text-xs text-cyan-300 overflow-x-auto whitespace-nowrap">git clone https://git.accentia.io/protech/repo.git</code>
+          <button id="insp-copy-clone-btn" type="button" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-mono text-xs font-bold cursor-pointer shrink-0">
+            Copy CLI
+          </button>
+        </div>
+
+        <!-- Tab 1: File Tree -->
+        <div id="insp-panel-files" class="insp-tab-panel rounded-2xl border border-slate-800 bg-slate-950/70 divide-y divide-slate-800/70 font-mono text-xs"></div>
+
+        <!-- Tab 2: README.md -->
+        <div id="insp-panel-readme" class="insp-tab-panel hidden rounded-2xl border border-slate-800 bg-slate-950/70 p-5 space-y-4">
+          <p id="insp-readme-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+          <pre id="insp-readme-code" class="p-4 rounded-xl bg-[#04070e] border border-slate-800 font-mono text-xs text-emerald-300 overflow-x-auto"></pre>
+        </div>
+
+        <!-- Tab 3: Commit History -->
+        <div id="insp-panel-commits" class="insp-tab-panel hidden space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 7. CREATE NEW REPOSITORY MODAL                                        -->
+  <!-- ===================================================================== -->
+  <div id="new-repo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="glass-panel border border-cyan-500/30 rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="font-bold text-white text-base">Deploy New Repository</h3>
+        <button id="close-new-repo-btn" type="button" class="w-8 h-8 rounded-lg bg-slate-900 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <form id="new-repo-form" class="p-6 space-y-4">
+        <div>
+          <label class="block font-mono text-xs text-slate-300 mb-1.5">REPOSITORY NAME *</label>
+          <input id="create-repo-name" type="text" required placeholder="e.g. neural-edge-gateway" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm font-mono text-white focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block font-mono text-xs text-slate-300 mb-1.5">DESCRIPTION *</label>
+          <textarea id="create-repo-desc" rows="3" required placeholder="Describe the system architecture and key features..." class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-mono text-xs text-slate-300 mb-1.5">SECTOR</label>
+            <select id="create-repo-sector" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-xs font-mono text-white focus:outline-none">
+              <option value="AI & Neural">AI &amp; Neural</option>
+              <option value="Cloud Infra">Cloud Infra</option>
+              <option value="Cybersecurity">Cybersecurity</option>
+              <option value="Web3 & Systems">Web3 &amp; Systems</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-mono text-xs text-slate-300 mb-1.5">LANGUAGE</label>
+            <select id="create-repo-lang" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-xs font-mono text-white focus:outline-none">
+              <option value="Rust">Rust</option>
+              <option value="TypeScript">TypeScript</option>
+              <option value="Go">Go</option>
+              <option value="Python">Python</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono text-xs text-slate-300 mb-1.5">TAGS (COMMA SEPARATED)</label>
+          <input id="create-repo-tags" type="text" placeholder="rust, zero-trust, edge" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-xs font-mono text-white focus:outline-none" />
+        </div>
+
+        <div class="pt-3 border-t border-slate-800 flex items-center justify-end gap-3">
+          <button id="cancel-new-repo-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white text-xs font-mono cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-bold text-xs font-mono cursor-pointer">
+            Publish Repository
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 8. TOAST NOTIFICATION CONTAINER                                       -->
+  <!-- ===================================================================== -->
+  <div id="toast-area" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 9. SELF-CONTAINED APPLICATION SCRIPT                                  -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        /* -----------------------------------------------------------------
+         * STORAGE KEYS & DEFAULT DATA
+         * ----------------------------------------------------------------- */
+        const KEYS = {
+          USERS: 'accentia_users',
+          CURRENT_USER: 'accentia_current_user',
+          REPOS: 'accentia_repos',
+          STARRED: 'accentia_starred'
+        };
+
+        const DEFAULT_REPOS = [
+          {
+            id: 'repo-101',
+            name: 'accentia-neural-mesh',
+            sector: 'AI & Neural',
+            language: 'Rust',
+            description: 'Ultra-low-latency distributed tensor routing engine for multi-agent LLM inference pipelines across hybrid GPU clusters.',
+            tags: ['neural', 'rust', 'inference', 'mesh'],
+            stars: 2840,
+            forks: 412,
+            createdAt: 1733500000000,
+            snippet: 'use accentia_neural::{MeshRouter, NodeConfig};\n\nasync fn boot_mesh() -> Result<(), MeshError> {\n    let router = MeshRouter::init(NodeConfig::zero_trust()).await?;\n    router.dispatch("accentia-core-v4", 0.003).await\n}'
+          },
+          {
+            id: 'repo-102',
+            name: 'aegis-zerotrust-sentinel',
+            sector: 'Cybersecurity',
+            language: 'Go',
+            description: 'eBPF-powered runtime kernel intrusion detection and automated micro-segmentation firewall for Kubernetes clusters.',
+            tags: ['zero-trust', 'ebpf', 'security', 'k8s'],
+            stars: 3410,
+            forks: 529,
+            createdAt: 1733480000000,
+            snippet: 'package main\n\nimport "github.com/accentia-protech/aegis/kernel"\n\nfunc EnforcePolicy() {\n    shield := kernel.AttachProbe("sys_execve")\n    shield.BlockUnsigned(true)\n}'
+          },
+          {
+            id: 'repo-103',
+            name: 'hyperion-cloud-orchestrator',
+            sector: 'Cloud Infra',
+            language: 'TypeScript',
+            description: 'Declarative multi-region cloud infrastructure controller with predictive autoscaling and sub-second failover.',
+            tags: ['cloud', 'typescript', 'autoscaler', 'edge'],
+            stars: 1925,
+            forks: 298,
+            createdAt: 1733450000000,
+            snippet: 'import { HyperionCluster, Region } from "@accentia/hyperion";\n\nconst cluster = new HyperionCluster({\n  regions: [Region.AF_SOUTH_1, Region.EU_WEST_1],\n  slaTarget: 99.999\n});'
+          },
+          {
+            id: 'repo-104',
+            name: 'quasar-zk-compute-sdk',
+            sector: 'Web3 & Systems',
+            language: 'Rust',
+            description: 'Zero-knowledge proof verifier and verifiable compute SDK optimized for WebAssembly edge workers and decentralized identity.',
+            tags: ['zk-proof', 'wasm', 'rust', 'systems'],
+            stars: 1640,
+            forks: 214,
+            createdAt: 1733420000000,
+            snippet: 'pub fn verify_attestation(proof: &[u8], root: Hash256) -> bool {\n    let verifier = QuasarVerifier::default();\n    verifier.verify_groth16(proof, &root).is_ok()\n}'
+          },
+          {
+            id: 'repo-105',
+            name: 'chronos-telemetry-profiler',
+            sector: 'Cloud Infra',
+            language: 'Python',
+            description: 'Real-time distributed trace analyzer and AI-assisted anomaly root-cause debugger for high-throughput microservices.',
+            tags: ['telemetry', 'python', 'otel', 'observability'],
+            stars: 2290,
+            forks: 340,
+            createdAt: 1733390000000,
+            snippet: 'from chronos_otel import TraceStream, AnomalyDetector\n\nstream = TraceStream("grpc://otel.accentia.internal:4317")\nAnomalyDetector(stream).watch(threshold_ms=15.0)'
+          },
+          {
+            id: 'repo-106',
+            name: 'phantom-vault-kms',
+            sector: 'Cybersecurity',
+            language: 'Rust',
+            description: 'Hardware-backed envelope encryption engine and ephemeral secret rotation daemon for zero-trust service meshes.',
+            tags: ['kms', 'cryptography', 'rust', 'vault'],
+            stars: 2510,
+            forks: 389,
+            createdAt: 1733360000000,
+            snippet: 'let secret = PhantomKMS::seal_envelope(\n    b"prod-db-credentials",\n    KeyPolicy::ephemeral_ttl(3600)\n)?;'
+          }
+        ];
+
+        const LEADERSHIP_TEAM = [
+          {
+            id: 'team-1',
+            name: 'Samm Jiri',
+            title: 'Co-Founder & Chief Systems Architect',
+            gradient: 'from-cyan-400 to-emerald-400'
+          },
+          {
+            id: 'team-2',
+            name: 'Schawnnara Jiri Jeena-Myrr',
+            title: 'Co-Founder & Lead Graphic Designer',
+            gradient: 'from-emerald-400 to-cyan-400'
+          },
+          {
+            id: 'team-3',
+            name: 'Schawnnah Jiri Royal-Mason',
+            title: 'Head of Product Strategy & UX',
+            gradient: 'from-cyan-400 to-violet-400'
+          },
+          {
+            id: 'team-4',
+            name: 'Hazel Jiri',
+            title: 'Director of Engineering & Cloud Security',
+            gradient: 'from-emerald-400 to-violet-400'
+          }
+        ];
+
+        /* -----------------------------------------------------------------
+         * SAFE LOCALSTORAGE HELPERS
+         * ----------------------------------------------------------------- */
+        function readStorage(key, fallback) {
+          try {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+          } catch (err) {
+            return fallback;
+          }
+        }
+
+        function writeStorage(key, value) {
+          try {
+            localStorage.setItem(key, JSON.stringify(value));
+          } catch (err) {
+            console.warn('Storage write skipped:', err);
+          }
+        }
+
+        let repositories = readStorage(KEYS.REPOS, null);
+        if (!Array.isArray(repositories) || repositories.length === 0) {
+          repositories = JSON.parse(JSON.stringify(DEFAULT_REPOS));
+          writeStorage(KEYS.REPOS, repositories);
+        }
+
+        let starredIds = readStorage(KEYS.STARRED, ['repo-102']);
+        if (!Array.isArray(starredIds)) starredIds = [];
+
+        let filterState = {
+          search: '',
+          sector: 'All',
+          sort: 'stars'
+        };
+
+        /* -----------------------------------------------------------------
+         * 1. FAST PRELOADER WITH BYPASS & GUARANTEED FALLBACK
+         * ----------------------------------------------------------------- */
+        const preloader = document.getElementById('preloader');
+        const bootBar = document.getElementById('boot-bar');
+        const bootPercent = document.getElementById('boot-percent');
+        const bootStatusText = document.getElementById('boot-status-text');
+        const bypassBtn = document.getElementById('bypass-boot-btn');
+        let bootFinished = false;
+
+        function finishBootSequence() {
+          if (bootFinished) return;
+          bootFinished = true;
+          if (bootBar) bootBar.style.width = '100%';
+          if (bootPercent) bootPercent.textContent = '100%';
+          if (preloader) preloader.classList.add('boot-complete');
+        }
+
+        if (bypassBtn) {
+          bypassBtn.addEventListener('click', finishBootSequence);
+        }
+
+        const bootSteps = [
+          { pct: 28, msg: '> Initializing Accentia ProTech kernel...' },
+          { pct: 62, msg: '> Verifying zero-trust repository index...' },
+          { pct: 90, msg: '> Synchronizing neural mesh canvas...' },
+          { pct: 100, msg: '> System ready.' }
+        ];
+
+        let stepIdx = 0;
+        const bootInterval = setInterval(() => {
+          if (bootFinished || stepIdx >= bootSteps.length) {
+            clearInterval(bootInterval);
+            setTimeout(finishBootSequence, 180);
+            return;
+          }
+          const current = bootSteps[stepIdx];
+          if (bootBar) bootBar.style.width = current.pct + '%';
+          if (bootPercent) bootPercent.textContent = current.pct + '%';
+          if (bootStatusText) bootStatusText.textContent = current.msg;
+          stepIdx++;
+        }, 280);
+
+        // Guaranteed fallback timeout so preloader never gets stuck
+        setTimeout(finishBootSequence, 1600);
+
+        /* -----------------------------------------------------------------
+         * 2. INTERACTIVE NEURAL PARTICLE CONSTELLATION CANVAS
+         * ----------------------------------------------------------------- */
+        const canvas = document.getElementById('neural-canvas');
+        if (canvas && canvas.getContext) {
+          const ctx = canvas.getContext('2d');
+          let particles = [];
+          const pointer = { x: -9999, y: -9999 };
+
+          function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const count = Math.min(65, Math.max(28, Math.floor((canvas.width * canvas.height) / 22000)));
+            particles = [];
+            for (let i = 0; i < count; i++) {
+              particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.45,
+                vy: (Math.random() - 0.5) * 0.45,
+                r: Math.random() * 1.8 + 1,
+                color: i % 2 === 0 ? 'rgba(34, 211, 238, 0.7)' : 'rgba(16, 185, 129, 0.7)'
+              });
+            }
+          }
+
+          window.addEventListener('resize', resizeCanvas);
+          window.addEventListener('mousemove', (e) => {
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+          });
+          window.addEventListener('mouseleave', () => {
+            pointer.x = -9999;
+            pointer.y = -9999;
+          });
+
+          resizeCanvas();
+
+          function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < particles.length; i++) {
+              const p = particles[i];
+              p.x += p.vx;
+              p.y += p.vy;
+
+              if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+              if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fillStyle = p.color;
+              ctx.fill();
+
+              // Connect nearby particles
+              for (let j = i + 1; j < particles.length; j++) {
+                const p2 = particles[j];
+                const dx = p.x - p2.x;
+                const dy = p.y - p2.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 130) {
+                  ctx.beginPath();
+                  ctx.moveTo(p.x, p.y);
+                  ctx.lineTo(p2.x, p2.y);
+                  ctx.strokeStyle = `rgba(34, 211, 238, ${0.14 * (1 - dist / 130)})`;
+                  ctx.lineWidth = 0.8;
+                  ctx.stroke();
+                }
+              }
+
+              // Connect to mouse pointer
+              const mdx = p.x - pointer.x;
+              const mdy = p.y - pointer.y;
+              const mDist = Math.hypot(mdx, mdy);
+              if (mDist < 160) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(pointer.x, pointer.y);
+                ctx.strokeStyle = `rgba(16, 185, 129, ${0.32 * (1 - mDist / 160)})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+
+            requestAnimationFrame(animateParticles);
+          }
+
+          requestAnimationFrame(animateParticles);
+        }
+
+        /* -----------------------------------------------------------------
+         * 3. SPA TAB NAVIGATION
+         * ----------------------------------------------------------------- */
+        function switchView(viewId) {
+          document.querySelectorAll('.spa-view').forEach((sec) => {
+            sec.classList.add('hidden');
+          });
+          const activeSec = document.getElementById(`view-${viewId}`);
+          if (activeSec) activeSec.classList.remove('hidden');
+
+          document.querySelectorAll('.nav-tab').forEach((btn) => {
+            const isMatch = btn.dataset.nav === viewId;
+            btn.classList.toggle('bg-cyan-500/15', isMatch);
+            btn.classList.toggle('text-cyan-300', isMatch);
+            btn.classList.toggle('border-cyan-500/30', isMatch);
+            btn.classList.toggle('font-bold', isMatch);
+            btn.classList.toggle('text-slate-400', !isMatch);
+            btn.classList.toggle('border-transparent', !isMatch);
+          });
+
+          document.querySelectorAll('.nav-tab-mobile').forEach((btn) => {
+            const isMatch = btn.dataset.nav === viewId;
+            btn.classList.toggle('text-cyan-300', isMatch);
+            btn.classList.toggle('bg-cyan-500/10', isMatch);
+            btn.classList.toggle('font-bold', isMatch);
+            btn.classList.toggle('text-slate-400', !isMatch);
+          });
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('[data-nav]').forEach((el) => {
+          el.addEventListener('click', () => switchView(el.dataset.nav));
+        });
+
+        /* -----------------------------------------------------------------
+         * 4. REPOSITORY GRID RENDERING & INTERACTIONS
+         * ----------------------------------------------------------------- */
+        function escapeHtml(text) {
+          const div = document.createElement('div');
+          div.textContent = String(text);
+          return div.innerHTML;
+        }
+
+        function showToast(msg) {
+          const area = document.getElementById('toast-area');
+          if (!area) return;
+          const el = document.createElement('div');
+          el.className = 'glass-panel border border-cyan-500/40 text-cyan-200 px-4 py-2.5 rounded-xl shadow-xl font-mono text-xs transition-opacity duration-300';
+          el.textContent = msg;
+          area.appendChild(el);
+          setTimeout(() => {
+            el.style.opacity = '0';
+            setTimeout(() => el.remove(), 300);
+          }, 2600);
+        }
+
+        function copyToClipboard(text) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('Copied CLI: ' + text);
+          } catch (e) {
+            showToast('CLI ready: ' + text);
+          }
+          document.body.removeChild(ta);
+        }
+
+        function updateVaultMetrics() {
+          const users = readStorage(KEYS.USERS, []);
+          const totalStars = repositories.reduce((sum, r) => sum + r.stars + (starredIds.includes(r.id) ? 1 : 0), 0);
+
+          const mRepo = document.getElementById('metric-repo-count');
+          const mStar = document.getElementById('metric-star-count');
+          const vUsers = document.getElementById('vault-users-count');
+          const vRepos = document.getElementById('vault-repos-count');
+          const vStarred = document.getElementById('vault-starred-count');
+
+          if (mRepo) mRepo.textContent = repositories.length;
+          if (mStar) mStar.textContent = totalStars.toLocaleString();
+          if (vUsers) vUsers.textContent = users.length;
+          if (vRepos) vRepos.textContent = repositories.length;
+          if (vStarred) vStarred.textContent = starredIds.length;
+        }
+
+        function renderRepositories() {
+          const grid = document.getElementById('repo-grid');
+          const emptyState = document.getElementById('repo-empty-state');
+          const filteredCountEl = document.getElementById('filtered-count');
+          const clearBtn = document.getElementById('clear-filters-btn');
+          if (!grid) return;
+
+          const query = filterState.search.trim().toLowerCase();
+          const filtered = repositories.filter((repo) => {
+            const matchSector = filterState.sector === 'All' || repo.sector === filterState.sector;
+            const matchQuery =
+              !query ||
+              repo.name.toLowerCase().includes(query) ||
+              repo.description.toLowerCase().includes(query) ||
+              repo.language.toLowerCase().includes(query) ||
+              repo.tags.some((t) => t.toLowerCase().includes(query));
+            return matchSector && matchQuery;
+          });
+
+          filtered.sort((a, b) => {
+            if (filterState.sort === 'stars') {
+              const aStars = a.stars + (starredIds.includes(a.id) ? 1 : 0);
+              const bStars = b.stars + (starredIds.includes(b.id) ? 1 : 0);
+              return bStars - aStars;
+            }
+            if (filterState.sort === 'forks') return b.forks - a.forks;
+            return b.createdAt - a.createdAt;
+          });
+
+          if (filteredCountEl) filteredCountEl.textContent = filtered.length;
+          if (clearBtn) {
+            clearBtn.classList.toggle('hidden', filterState.sector === 'All' && !query);
+          }
+
+          updateVaultMetrics();
+
+          if (filtered.length === 0) {
+            grid.innerHTML = '';
+            if (emptyState) emptyState.classList.remove('hidden');
+            return;
+          }
+
+          if (emptyState) emptyState.classList.add('hidden');
+
+          grid.innerHTML = filtered.map((repo) => {
+            const isStarred = starredIds.includes(repo.id);
+            const displayStars = repo.stars + (isStarred ? 1 : 0);
+
+            return `
+              <article class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <h3 class="font-mono font-bold text-base text-white truncate">${escapeHtml(repo.name)}</h3>
+                    <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-mono text-[10px] font-bold shrink-0">
+                      ${escapeHtml(repo.sector)}
+                    </span>
+                  </div>
+
+                  <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
+                    ${escapeHtml(repo.description)}
+                  </p>
+
+                  <div class="flex flex-wrap gap-1.5 mb-5">
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-[11px]">
+                      ${escapeHtml(repo.language)}
+                    </span>
+                    ${repo.tags.map((tag) => `
+                      <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400 font-mono text-[11px]">
+                        #${escapeHtml(tag)}
+                      </span>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="pt-3.5 border-t border-slate-800/80 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <button
+                        type="button"
+                        data-action="star"
+                        data-id="${repo.id}"
+                        class="px-2.5 py-1.5 rounded-lg border text-xs font-mono flex items-center gap-1.5 transition-colors cursor-pointer ${
+                          isStarred
+                            ? 'bg-amber-400/15 border-amber-400/40 text-amber-300 font-bold'
+                            : 'bg-slate-900 border-slate-800 text-slate-300 hover:border-amber-400/40'
+                        }"
+                      >
+                        <span>${isStarred ? '★' : '☆'}</span>
+                        <span>${displayStars.toLocaleString()}</span>
+                      </button>
+
+                      <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-slate-400">
+                        ⑂ ${repo.forks}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      data-action="clone"
+                      data-name="${escapeHtml(repo.name)}"
+                      title="Copy Git Clone Command"
+                      class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-cyan-500/15 border border-slate-800 hover:border-cyan-500/40 text-cyan-300 font-mono text-xs transition-colors cursor-pointer"
+                    >
+                      CLI
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-action="inspect"
+                    data-id="${repo.id}"
+                    class="w-full py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-bold transition-all cursor-pointer"
+                  >
+                    Inspect Repo
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join('');
+        }
+
+        // Event delegation for Repository Grid buttons
+        const repoGrid = document.getElementById('repo-grid');
+        if (repoGrid) {
+          repoGrid.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const action = btn.dataset.action;
+
+            if (action === 'star') {
+              const id = btn.dataset.id;
+              if (starredIds.includes(id)) {
+                starredIds = starredIds.filter((item) => item !== id);
+                showToast('Removed star from repository');
+              } else {
+                starredIds.push(id);
+                showToast('Starred repository & saved to vault');
+              }
+              writeStorage(KEYS.STARRED, starredIds);
+              renderRepositories();
+            } else if (action === 'clone') {
+              copyToClipboard(`git clone https://git.accentia.io/protech/${btn.dataset.name}.git`);
+            } else if (action === 'inspect') {
+              openInspector(btn.dataset.id);
+            }
+          });
+        }
+
+        // Search, Sort & Sector Pill Listeners
+        const searchInput = document.getElementById('repo-search-input');
+        if (searchInput) {
+          searchInput.addEventListener('input', (e) => {
+            filterState.search = e.target.value;
+            renderRepositories();
+          });
+        }
+
+        const sortSelect = document.getElementById('repo-sort-select');
+        if (sortSelect) {
+          sortSelect.addEventListener('change', (e) => {
+            filterState.sort = e.target.value;
+            renderRepositories();
+          });
+        }
+
+        document.querySelectorAll('.sector-pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            filterState.sector = pill.dataset.sector;
+            document.querySelectorAll('.sector-pill').forEach((p) => {
+              const active = p === pill;
+              p.classList.toggle('bg-cyan-500', active);
+              p.classList.toggle('text-slate-950', active);
+              p.classList.toggle('font-bold', active);
+              p.classList.toggle('bg-slate-900', !active);
+              p.classList.toggle('text-slate-300', !active);
+              p.classList.toggle('border', !active);
+              p.classList.toggle('border-slate-800', !active);
+            });
+            renderRepositories();
+          });
+        });
+
+        function resetFilters() {
+          filterState.search = '';
+          filterState.sector = 'All';
+          if (searchInput) searchInput.value = '';
+          document.querySelectorAll('.sector-pill').forEach((p) => {
+            const active = p.dataset.sector === 'All';
+            p.classList.toggle('bg-cyan-500', active);
+            p.classList.toggle('text-slate-950', active);
+            p.classList.toggle('font-bold', active);
+            p.classList.toggle('bg-slate-900', !active);
+            p.classList.toggle('text-slate-300', !active);
+            p.classList.toggle('border', !active);
+            p.classList.toggle('border-slate-800', !active);
+          });
+          renderRepositories();
+        }
+
+        const clearFiltersBtn = document.getElementById('clear-filters-btn');
+        const emptyResetBtn = document.getElementById('empty-reset-btn');
+        if (clearFiltersBtn) clearFiltersBtn.addEventListener('click', resetFilters);
+        if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetFilters);
+
+        /* -----------------------------------------------------------------
+         * 5. REPOSITORY INSPECTOR MODAL
+         * ----------------------------------------------------------------- */
+        const inspectorModal = document.getElementById('inspector-modal');
+
+        function switchInspectorTab(tabName) {
+          document.querySelectorAll('.insp-tab-btn').forEach((btn) => {
+            const active = btn.dataset.inspTab === tabName;
+            btn.classList.toggle('border-cyan-400', active);
+            btn.classList.toggle('text-cyan-400', active);
+            btn.classList.toggle('font-bold', active);
+            btn.classList.toggle('border-transparent', !active);
+            btn.classList.toggle('text-slate-400', !active);
+          });
+
+          document.querySelectorAll('.insp-tab-panel').forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== `insp-panel-${tabName}`);
+          });
+        }
+
+        document.querySelectorAll('.insp-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => switchInspectorTab(btn.dataset.inspTab));
+        });
+
+        function openInspector(repoId) {
+          const repo = repositories.find((r) => r.id === repoId);
+          if (!repo || !inspectorModal) return;
+
+          document.getElementById('insp-repo-name').textContent = repo.name;
+          document.getElementById('insp-repo-sector').textContent = repo.sector;
+          document.getElementById('insp-repo-meta').textContent = `${repo.language} • Verified Zero-Trust Build`;
+
+          const cloneStr = `git clone https://git.accentia.io/protech/${repo.name}.git`;
+          document.getElementById('insp-clone-text').textContent = cloneStr;
+          document.getElementById('insp-copy-clone-btn').onclick = () => copyToClipboard(cloneStr);
+
+          const ext = repo.language === 'Rust' ? 'rs' : repo.language === 'Go' ? 'go' : repo.language === 'Python' ? 'py' : 'ts';
+          const files = [
+            { name: 'src/', note: 'Core distributed engine modules' },
+            { name: `src/main.${ext}`, note: 'Primary runtime entrypoint' },
+            { name: 'security/attestation.sig', note: 'Cryptographic SBOM signature' },
+            { name: 'README.md', note: 'Architecture & deployment guide' }
+          ];
+
+          document.getElementById('insp-panel-files').innerHTML = files.map((f) => `
+            <div class="px-4 py-3 flex items-center justify-between gap-4">
+              <span class="text-cyan-300 font-semibold">${f.name}</span>
+              <span class="text-slate-400 truncate">${f.note}</span>
+            </div>
+          `).join('');
+
+          document.getElementById('insp-readme-desc').textContent = repo.description;
+          document.getElementById('insp-readme-code').textContent = repo.snippet || '// Accentia ProTech IT Module';
+
+          const commits = [
+            { hash: 'a8f31c9', msg: `release(${repo.name}): optimize zero-trust handshake latency`, time: '2 hours ago' },
+            { hash: '4d92e10', msg: 'security: pass automated static & dependency vulnerability scan', time: '1 day ago' },
+            { hash: '1b70f44', msg: 'feat: initial edge mesh node orchestration', time: '3 days ago' }
+          ];
+
+          document.getElementById('insp-panel-commits').innerHTML = commits.map((c) => `
+            <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs sm:text-sm font-semibold text-white">${c.msg}</div>
+                <div class="font-mono text-[11px] text-slate-400 mt-1">Signed by Accentia Build Bot • ${c.time}</div>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-xs text-emerald-400 shrink-0">#${c.hash}</span>
+            </div>
+          `).join('');
+
+          switchInspectorTab('files');
+          inspectorModal.classList.remove('hidden');
+          inspectorModal.classList.add('flex');
+        }
+
+        function closeInspector() {
+          if (!inspectorModal) return;
+          inspectorModal.classList.add('hidden');
+          inspectorModal.classList.remove('flex');
+        }
+
+        document.getElementById('close-inspector-btn').addEventListener('click', closeInspector);
+        inspectorModal.addEventListener('click', (e) => {
+          if (e.target === inspectorModal) closeInspector();
+        });
+
+        /* -----------------------------------------------------------------
+         * 6. CREATE NEW REPOSITORY MODAL
+         * ----------------------------------------------------------------- */
+        const newRepoModal = document.getElementById('new-repo-modal');
+
+        function openNewRepoModal() {
+          if (!newRepoModal) return;
+          newRepoModal.classList.remove('hidden');
+          newRepoModal.classList.add('flex');
+        }
+
+        function closeNewRepoModal() {
+          if (!newRepoModal) return;
+          newRepoModal.classList.add('hidden');
+          newRepoModal.classList.remove('flex');
+        }
+
+        document.getElementById('open-new-repo-btn').addEventListener('click', openNewRepoModal);
+        document.getElementById('close-new-repo-btn').addEventListener('click', closeNewRepoModal);
+        document.getElementById('cancel-new-repo-btn').addEventListener('click', closeNewRepoModal);
+        newRepoModal.addEventListener('click', (e) => {
+          if (e.target === newRepoModal) closeNewRepoModal();
+        });
+
+        document.getElementById('new-repo-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const rawName = document.getElementById('create-repo-name').value.trim();
+          const slug = rawName.toLowerCase().replace(/[^a-z0-9-_]/g, '-') || 'accentia-module';
+          const desc = document.getElementById('create-repo-desc').value.trim();
+          const sector = document.getElementById('create-repo-sector').value;
+          const language = document.getElementById('create-repo-lang').value;
+          const rawTags = document.getElementById('create-repo-tags').value.trim();
+          const tags = rawTags
+            ? rawTags.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean)
+            : [language.toLowerCase(), 'accentia'];
+
+          const created = {
+            id: 'repo-' + Date.now(),
+            name: slug,
+            sector,
+            language,
+            description: desc,
+            tags,
+            stars: 1,
+            forks: 0,
+            createdAt: Date.now(),
+            snippet: `// ${slug} — Accentia ProTech IT\nexport function initSystem() {\n  return { status: "ACTIVE", sector: "${sector}" };\n}`
+          };
+
+          repositories.unshift(created);
+          writeStorage(KEYS.REPOS, repositories);
+          renderRepositories();
+          closeNewRepoModal();
+          e.target.reset();
+          switchView('repositories');
+          showToast(`Published "${created.name}" to localStorage vault!`);
+        });
+
+        // Global Escape Key Handler for Modals
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeInspector();
+            closeNewRepoModal();
+          }
+        });
+
+        /* -----------------------------------------------------------------
+         * 7. ABOUT US TEAM GRID WITH PORTRAIT PLACEHOLDER GAPS
+         * ----------------------------------------------------------------- */
+        function renderTeamGrid() {
+          const teamGrid = document.getElementById('team-grid');
+          if (!teamGrid) return;
+
+          teamGrid.innerHTML = LEADERSHIP_TEAM.map((member) => `
+            <div class="glass-card rounded-3xl p-6 flex flex-col items-center text-center group">
+              <!-- Portrait Placeholder Gap -->
+              <label
+                for="portrait-input-${member.id}"
+                title="Click to drop in portrait image"
+                class="relative w-36 h-36 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border-2 border-dashed border-cyan-500/35 group-hover:border-emerald-400/80 flex flex-col items-center justify-center overflow-hidden cursor-pointer transition-all mb-5 shadow-inner"
+              >
+                <img id="portrait-img-${member.id}" alt="${escapeHtml(member.name)}" class="hidden w-full h-full object-cover" />
+                <div id="portrait-gap-${member.id}" class="flex flex-col items-center justify-center p-3 text-slate-400 group-hover:text-cyan-300 transition-colors">
+                  <svg class="w-8 h-8 mb-2 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                    <circle cx="12" cy="13" r="4" />
+                  </svg>
+                  <span class="font-mono text-[10px] uppercase tracking-wider">Portrait Gap</span>
+                  <span class="font-mono text-[9px] text-slate-500 mt-0.5">Upload Photo</span>
+                </div>
+                <input id="portrait-input-${member.id}" data-member-id="${member.id}" type="file" accept="image/*" class="portrait-file-input hidden" />
+              </label>
+
+              <!-- Exact Name -->
+              <h4 class="text-lg font-extrabold text-white tracking-tight group-hover:text-cyan-300 transition-colors">
+                ${escapeHtml(member.name)}
+              </h4>
+
+              <!-- Title Underneath -->
+              <p class="mt-1.5 text-xs font-mono font-semibold text-transparent bg-clip-text bg-gradient-to-r ${member.gradient}">
+                ${escapeHtml(member.title)}
+              </p>
+            </div>
+          `).join('');
+
+          document.querySelectorAll('.portrait-file-input').forEach((input) => {
+            input.addEventListener('change', (e) => {
+              const file = e.target.files && e.target.files[0];
+              if (!file) return;
+              const memberId = input.dataset.memberId;
+              const reader = new FileReader();
+              reader.onload = (ev) => {
+                const img = document.getElementById(`portrait-img-${memberId}`);
+                const gap = document.getElementById(`portrait-gap-${memberId}`);
+                if (img && gap) {
+                  img.src = ev.target.result;
+                  img.classList.remove('hidden');
+                  gap.classList.add('hidden');
+                  showToast('Portrait preview loaded');
+                }
+              };
+              reader.readAsDataURL(file);
+            });
+          });
+        }
+
+        /* -----------------------------------------------------------------
+         * 8. ACCOUNT / SIGN UP & DATA VAULT
+         * ----------------------------------------------------------------- */
+        const tabSignupBtn = document.getElementById('tab-signup-btn');
+        const tabLoginBtn = document.getElementById('tab-login-btn');
+        const signupForm = document.getElementById('signup-form');
+        const loginForm = document.getElementById('login-form');
+        const authTitle = document.getElementById('auth-title');
+
+        function setAuthMode(mode) {
+          const isSignup = mode === 'signup';
+          signupForm.classList.toggle('hidden', !isSignup);
+          loginForm.classList.toggle('hidden', isSignup);
+          authTitle.textContent = isSignup ? 'Create Developer Account' : 'Sign In to Workspace';
+
+          tabSignupBtn.classList.toggle('bg-cyan-500', isSignup);
+          tabSignupBtn.classList.toggle('text-slate-950', isSignup);
+          tabSignupBtn.classList.toggle('font-bold', isSignup);
+          tabSignupBtn.classList.toggle('text-slate-400', !isSignup);
+
+          tabLoginBtn.classList.toggle('bg-cyan-500', !isSignup);
+          tabLoginBtn.classList.toggle('text-slate-950', !isSignup);
+          tabLoginBtn.classList.toggle('font-bold', !isSignup);
+          tabLoginBtn.classList.toggle('text-slate-400', isSignup);
+        }
+
+        tabSignupBtn.addEventListener('click', () => setAuthMode('signup'));
+        tabLoginBtn.addEventListener('click', () => setAuthMode('login'));
+
+        function syncAccountUI() {
+          const currentUser = readStorage(KEYS.CURRENT_USER, null);
+          const formsBox = document.getElementById('auth-forms-container');
+          const profileBox = document.getElementById('profile-container');
+          const navPill = document.getElementById('nav-user-pill');
+          const navHandle = document.getElementById('nav-user-handle');
+
+          if (currentUser) {
+            formsBox.classList.add('hidden');
+            profileBox.classList.remove('hidden');
+            navPill.classList.remove('hidden');
+            navPill.classList.add('flex');
+            navHandle.textContent = '@' + currentUser.handle;
+
+            const initials = currentUser.name
+              .split(' ')
+              .map((part) => part[0])
+              .join('')
+              .substring(0, 2)
+              .toUpperCase();
+            document.getElementById('profile-initials').textContent = initials || 'AP';
+            document.getElementById('profile-name').textContent = currentUser.name;
+            document.getElementById('profile-handle-role').textContent = `@${currentUser.handle} • ${currentUser.role}`;
+            document.getElementById('profile-email').textContent = currentUser.email;
+          } else {
+            formsBox.classList.remove('hidden');
+            profileBox.classList.add('hidden');
+            navPill.classList.add('hidden');
+            navPill.classList.remove('flex');
+          }
+
+          updateVaultMetrics();
+        }
+
+        signupForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('signup-name').value.trim();
+          const handle = document.getElementById('signup-handle').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '') || 'architect';
+          const email = document.getElementById('signup-email').value.trim().toLowerCase();
+          const role = document.getElementById('signup-role').value;
+          const password = document.getElementById('signup-password').value;
+
+          const users = readStorage(KEYS.USERS, []);
+          if (users.some((u) => u.email === email || u.handle === handle)) {
+            showToast('Email or handle already registered.');
+            return;
+          }
+
+          const newUser = { id: 'usr-' + Date.now(), name, handle, email, role, password };
+          users.push(newUser);
+          writeStorage(KEYS.USERS, users);
+          writeStorage(KEYS.CURRENT_USER, newUser);
+
+          signupForm.reset();
+          syncAccountUI();
+          showToast(`Account created & saved for @${newUser.handle}`);
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const idInput = document.getElementById('login-id').value.trim().toLowerCase().replace(/^@/, '');
+          const pwInput = document.getElementById('login-password').value;
+
+          const users = readStorage(KEYS.USERS, []);
+          const found = users.find((u) => (u.email === idInput || u.handle === idInput) && u.password === pwInput);
+          if (!found) {
+            showToast('Invalid credentials. Please check your details.');
+            return;
+          }
+
+          writeStorage(KEYS.CURRENT_USER, found);
+          loginForm.reset();
+          syncAccountUI();
+          showToast(`Signed in as @${found.handle}`);
+        });
+
+        function handleSignOut() {
+          localStorage.removeItem(KEYS.CURRENT_USER);
+          syncAccountUI();
+          showToast('Signed out of session');
+        }
+
+        document.getElementById('nav-logout-btn').addEventListener('click', handleSignOut);
+        document.getElementById('profile-signout-btn').addEventListener('click', handleSignOut);
+
+        document.getElementById('export-json-btn').addEventListener('click', () => {
+          const snapshot = {
+            platform: 'Accentia ProTech IT',
+            exportedAt: new Date().toISOString(),
+            accentia_users: readStorage(KEYS.USERS, []),
+            accentia_current_user: readStorage(KEYS.CURRENT_USER, null),
+            accentia_repos: repositories,
+            accentia_starred: starredIds
+          };
+          const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = `accentia-protech-backup-${Date.now()}.json`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+          showToast('Exported backup JSON file');
+        });
+
+        document.getElementById('reset-demo-btn').addEventListener('click', () => {
+          repositories = JSON.parse(JSON.stringify(DEFAULT_REPOS));
+          starredIds = ['repo-102'];
+          writeStorage(KEYS.REPOS, repositories);
+          writeStorage(KEYS.STARRED, starredIds);
+          renderRepositories();
+          syncAccountUI();
+          showToast('Demo repositories & stars restored');
+        });
+
+        /* -----------------------------------------------------------------
+         * INITIALIZE ALL VIEWS
+         * ----------------------------------------------------------------- */
+        renderRepositories();
+        renderTeamGrid();
+        syncAccountUI();
+
+      } catch (fatalError) {
+        console.error('Accentia initialization guard caught error:', fatalError);
+        const pre = document.getElementById('preloader');
+        if (pre) pre.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
