@@ -1,0 +1,7 @@
+project_id = "accentia-protechit"
+
+[functions.jobs-feed]
+verify_jwt = false
+
+[functions.contact]
+verify_jwt = false
