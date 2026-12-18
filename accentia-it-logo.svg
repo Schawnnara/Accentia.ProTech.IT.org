@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100" role="img" aria-labelledby="logo-title logo-description">
+  <title id="logo-title">Accentia IT logo</title>
+  <desc id="logo-description">A code chip in a repository folder with a briefcase badge, on a transparent background.</desc>
+  <g transform="translate(-7 -8)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 33a5 5 0 0 1 5-5h17l8 8h25a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H25a5 5 0 0 1-5-5z" fill="#f3e5e9" stroke="#d74769" stroke-width="4"/>
+    <path d="M40 37v-5m13 5v-5m13 5v-5M40 73v5m13-5v5m13-5v5M31 48h-5m5 13h-5m49-13h5m-5 13h5" fill="none" stroke="#f07d91" stroke-width="3"/>
+    <rect x="31" y="37" width="44" height="36" rx="6" fill="#d74769" stroke="#f07d91" stroke-width="2"/>
+    <path d="m46 48-6 7 6 7m14-14 6 7-6 7m-3-17-7 20" fill="none" stroke="#fff" stroke-width="3.5"/>
+    <circle cx="76" cy="76" r="18" fill="#d74769" stroke="#f3e5e9" stroke-width="3"/>
+    <path d="M66 74h20v13H66zm5 0v-4h10v4m-15 6h20" fill="none" stroke="#fff" stroke-width="2.4"/>
+  </g>
+</svg>

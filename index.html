@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accentia ProTechIT — Dream, Build, Elevate</title>
+  <meta name="description" content="Discover career opportunities, coding resources, and tools to dream, build, and elevate your next idea with Accentia ProTechIT." />
+  <meta name="theme-color" content="#090608" />
+  <meta property="og:title" content="Accentia ProTechIT — Dream, Build, Elevate" />
+  <meta property="og:description" content="Explore career opportunities, coding resources, and tools to build what comes next." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="./styles.css?v=accentia-backend-lab-v1-20261216" />
+</head>
+<body data-theme="burgundy" data-mode="dark" class="guest-mode">
+
+<!-- Loading Splash Overlay -->
+<div id="intro-splash" role="dialog" aria-label="Welcome to Accentia ProTechIT">
+  <div class="intro-logo-wrap">
+    <svg class="accentia-mark" viewBox="0 0 100 100" role="img" aria-label="Accentia logo for information technology, coding, repositories and careers">
+      <use href="#accentia-brand-mark" />
+    </svg>
+  </div>
+  <div class="intro-typewriter" id="intro-typewriter" aria-live="polite"></div>
+  <div class="intro-status-line" id="intro-status-line"></div>
+</div>
+
+<!-- Site-wide background particles -->
+<div id="ambient-backdrop" aria-hidden="true"></div>
+<canvas id="site-particles-canvas" aria-hidden="true"></canvas>
+
+<div id="scroll-progress"></div>
+
+<svg class="brand-mark-library" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="accentia-brand-mark" viewBox="0 0 100 100">
+    <g transform="translate(-7 -8)">
+      <path class="brand-mark-repository" d="M20 33a5 5 0 0 1 5-5h17l8 8h25a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H25a5 5 0 0 1-5-5z" />
+      <path class="brand-mark-pins" d="M40 37v-5m13 5v-5m13 5v-5M40 73v5m13-5v5m13-5v5M31 48h-5m5 13h-5m49-13h5m-5 13h5" />
+      <rect class="brand-mark-chip" x="31" y="37" width="44" height="36" rx="6" />
+      <path class="brand-mark-code" d="m46 48-6 7 6 7m14-14 6 7-6 7m-3-17-7 20" />
+      <circle class="brand-mark-job-badge" cx="76" cy="76" r="18" />
+      <path class="brand-mark-job" d="M66 74h20v13H66zm5 0v-4h10v4m-15 6h20" />
+    </g>
+  </symbol>
+</svg>
+
+<!-- NAVIGATION -->
+<nav class="nav-container" id="main-nav" aria-label="Main navigation">
+  <a href="#view-home" class="logo-title" data-view="home">
+    <svg class="accentia-mark" viewBox="0 0 100 100" role="img" aria-label="Accentia logo for information technology, coding, repositories and careers">
+      <use href="#accentia-brand-mark" />
+    </svg>
+    <span class="brand-wordmark">Accentia <strong>ProTechIT</strong></span>
+  </a>
+
+  <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
+    <i class="fas fa-bars" aria-hidden="true"></i><span>Menu</span>
+  </button>
+
+  <div class="nav-links" id="primary-navigation">
+    <a href="#view-home" class="nav-link active" data-view="home" data-guest-visible aria-label="Home"><i class="fas fa-house" aria-hidden="true"></i><span class="nav-label">Home</span></a>
+    <a href="#view-about" class="nav-link" data-view="about" data-guest-visible aria-label="About"><i class="fas fa-circle-info" aria-hidden="true"></i><span class="nav-label">About</span></a>
+    <a href="#view-jobs" class="nav-link" data-view="jobs" data-guest-visible aria-label="Find work"><i class="fas fa-briefcase" aria-hidden="true"></i><span class="nav-label">Find work</span></a>
+    <a href="#view-vault" class="nav-link" data-view="vault" data-guest-visible aria-label="Career vault"><i class="fas fa-folder-open" aria-hidden="true"></i><span class="nav-label">Career vault</span></a>
+    <a href="#view-workspace" class="nav-link" data-view="workspace" aria-label="Workspace"><i class="fas fa-layer-group" aria-hidden="true"></i><span class="nav-label">Workspace</span></a>
+    <a href="#view-devtools" class="nav-link" data-view="devtools" aria-label="Dev tools"><i class="fas fa-code" aria-hidden="true"></i><span class="nav-label">Dev tools</span></a>
+    <a href="#view-contact" class="nav-link" data-view="contact" data-guest-visible aria-label="Contact"><i class="fas fa-envelope" aria-hidden="true"></i><span class="nav-label">Contact</span></a>
+    <button type="button" class="btn small secondary" id="open-post-job-btn" aria-label="Post a job">
+      <i class="fas fa-plus-circle" aria-hidden="true"></i><span class="nav-label">Post a job</span>
+    </button>
+    <button type="button" class="btn small ghost" id="mode-toggle-btn" title="Switch color mode" data-guest-visible>
+      <i class="fas fa-sun" id="mode-toggle-icon" aria-hidden="true"></i>
+      <span id="mode-toggle-label" class="nav-label">Light mode</span>
+    </button>
+  </div>
+  <div class="nav-account-actions">
+    <p class="guest-sidebar-note">Sign up to explore more of Accentia.</p>
+    <button type="button" class="btn small primary" id="nav-auth-btn" aria-label="Sign Up / Log In"><i class="fas fa-user-plus" aria-hidden="true"></i><span class="nav-label">Sign Up / Log In</span></button>
+    <button type="button" class="btn small ghost" id="nav-logout-btn" style="display:none;">
+      <i class="fas fa-right-from-bracket" aria-hidden="true"></i><span class="nav-label">Log out</span>
+    </button>
+  </div>
+</nav>
+<button type="button" class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-label="Close navigation menu" hidden></button>
+
+<!-- 1. HOME VIEW -->
+<section id="view-home" class="app-view active">
+  <div class="hero-country-ribbon">
+    <div class="hero-country-ribbon-inner">
+      <div class="hero-country-ribbon-label" aria-hidden="true">
+        <i class="fas fa-earth-europe"></i><span>Europe</span>
+      </div>
+      <div class="hero-country-marquee" role="group" aria-label="European countries and flags">
+        <div class="hero-country-track" id="hero-europe-countries"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-layout">
+    <div>
+      <div class="hero-eyebrow"><i class="fas fa-sparkles" aria-hidden="true"></i> Welcome to Accentia</div>
+      <h1 class="hero-title">Dream it.<br />Build it.<br /><em class="accent">Elevate it.</em></h1>
+      <p class="hero-sub">
+        Your one-stop hub for career opportunities, coding resources, and tools to turn what you imagine into what you build.
+      </p>
+      <form class="hero-search" id="home-job-search-form" role="search">
+        <span class="search-mark"><i class="fas fa-magnifying-glass"></i></span>
+        <input type="search" id="home-job-search" aria-label="Job title, skill, or company" placeholder="Job title, skill, or company" />
+        <button type="submit" class="btn primary"><i class="fas fa-search"></i> Search jobs</button>
+      </form>
+      <div class="popular-searches">
+        <span>Popular:</span>
+        <button type="button" data-job-search="Software Engineer">Software Engineer</button>
+        <button type="button" data-job-search="Data">Data</button>
+        <button type="button" data-job-search="Remote">Remote</button>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn secondary" onclick="showView('vault')"><i class="fas fa-folder-open"></i> Organize your career files</button>
+        <button type="button" class="btn ghost" id="hero-post-job-btn"><i class="fas fa-bullhorn"></i> Post now · Pricing &amp; Banking</button>
+      </div>
+      <div class="hero-trust">
+        <span><i class="fas fa-check-circle"></i> Browse live jobs without signing in</span>
+        <span><i class="fas fa-bookmark"></i> Sign up to save roles</span>
+      </div>
+    </div>
+
+    <div class="hero-frame">
+      <div class="vault-ui-top">
+        <span class="vault-ui-dot"></span><span class="vault-ui-dot"></span><span class="vault-ui-dot"></span>
+        <span class="vault-ui-title">ACCENTIA · CREATE · CODE · INNOVATE</span>
+      </div>
+
+      <!-- Hovering flips the line logo to the Accentia ProTechIT wordmark -->
+      <div class="particle-logo-stage">
+        <div class="logo-flip" tabindex="0" role="img" aria-label="Accentia logo. Hover or focus to flip and show Accentia ProTechIT.">
+          <div class="logo-flip-inner">
+            <div class="logo-flip-face logo-flip-front" aria-hidden="true">
+              <canvas id="hero-logo-particles"></canvas>
+            </div>
+            <div class="logo-flip-face logo-flip-back" aria-hidden="true">
+              <span class="logo-wordmark">Accentia <strong>ProTechIT</strong></span>
+            </div>
+          </div>
+        </div>
+        <span class="particle-stage-caption">A new kind of career toolkit</span>
+      </div>
+
+      <div class="hero-jobs-label">Explore real opportunities.</div>
+      <div class="hero-jobs-sub">Choose a field to search current listings.</div>
+      <button type="button" class="vault-ui-file" data-job-search="Software"><i class="fas fa-laptop-code" style="color:var(--primary)" aria-hidden="true"></i><span>Software development</span><em>Browse jobs</em></button>
+      <button type="button" class="vault-ui-file" data-job-search="Data"><i class="fas fa-chart-line" style="color:var(--gold)" aria-hidden="true"></i><span>Data &amp; analytics</span><em>Browse jobs</em></button>
+      <button type="button" class="vault-ui-file" data-job-search="Cloud"><i class="fas fa-cloud" style="color:var(--accent)" aria-hidden="true"></i><span>Cloud &amp; DevOps</span><em>Browse jobs</em></button>
+
+      <!-- Functional "Your search starts here" -->
+      <form class="functional-search-trigger" id="card-starts-here-form">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.84rem;color:var(--text);font-weight:500;">
+          <span>Your search starts here</span>
+          <span style="color:var(--primary);"><i class="fas fa-arrow-right"></i></span>
+        </div>
+        <div class="functional-search-row">
+          <input type="search" id="card-starts-here-input" placeholder="Type a role, skill, or location..." aria-label="Your search starts here input" />
+          <button type="submit" class="btn primary small">Go</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="section" id="how-it-works">
+    <div class="section-label">Your career, in one place</div>
+    <h2 class="section-title">Find a role. Get ready. Go further.</h2>
+    <p class="section-subtitle">A straightforward place to discover opportunities and keep your job search organized.</p>
+    <div class="how-grid">
+      <article class="how-card">
+        <div class="how-num">01</div>
+        <h3>Explore real opportunities</h3>
+        <p>Browse live listings without signing in. Create an account to save roles and track your applications.</p>
+        <a href="#view-jobs" class="how-link" data-view="jobs">Browse open roles <i class="fas fa-arrow-right"></i></a>
+      </article>
+      <article class="how-card">
+        <div class="how-num">02</div>
+        <h3>Keep your documents ready</h3>
+        <p>Keep resumes, certificates, and portfolio files together so you are ready when the right role appears.</p>
+        <a href="#view-vault" class="how-link" data-view="vault">Open your career vault <i class="fas fa-arrow-right"></i></a>
+      </article>
+      <article class="how-card">
+        <div class="how-num">03</div>
+        <h3>Stay on top of applications</h3>
+        <p>Save promising roles and organize your follow-ups, interview prep, and next steps.</p>
+        <a href="#view-workspace" class="how-link" data-view="workspace">Open your workspace <i class="fas fa-arrow-right"></i></a>
+      </article>
+      <article class="how-card" data-guest-hidden="devtools">
+        <div class="how-num">04</div>
+        <h3>Build your developer toolkit</h3>
+        <p>Create a shareable dev card, generate a starter stack, practice daily katas, and try code safely.</p>
+        <a href="#view-devtools" class="how-link" data-view="devtools">Open Dev Studio <i class="fas fa-arrow-right"></i></a>
+      </article>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Built around your next step</div>
+    <h2 class="section-title">Your job search, without the noise.</h2>
+    <div class="usecase-grid">
+      <article class="usecase-card">
+        <h3>Developers &amp; IT Pros</h3>
+        <p>Keep resumes, certifications, project docs, and portfolios ready for interviews and contract work.</p>
+      </article>
+      <article class="usecase-card">
+        <h3>Students &amp; Graduates</h3>
+        <p>Store transcripts, certificates, and early project files in one tidy place.</p>
+      </article>
+      <article class="usecase-card">
+        <h3>Freelancers &amp; Contractors</h3>
+        <p>Keep proposals, agreements, and deliverables organized and easy to find.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Questions, answered clearly.</h2>
+    <details class="faq-item">
+      <summary>What is Accentia ProTechIT?</summary>
+      <div class="faq-answer">A platform to discover tech opportunities, save roles, organize career files, plan tasks, and publish employer job listings.</div>
+    </details>
+    <details class="faq-item">
+      <summary>How does Post Now / Business Pricing &amp; Banking work?</summary>
+      <div class="faq-answer">Clicking Post now opens our Business Pricing &amp; Banking page where you pick a listing tier, view business bank details for direct transfer, and submit your listing. For automated card/EFT settlement in live production, connect a payment gateway webhook (such as Paystack or Stripe) to a backend server.</div>
+    </details>
+  </div>
+
+  <section class="guest-explore-cta" aria-labelledby="guest-explore-title">
+    <div class="section-label"><i class="fas fa-lock" aria-hidden="true"></i> Your next step</div>
+    <h2 id="guest-explore-title">There’s more to Accentia.</h2>
+    <p>Create a free account to explore the tools, career resources, and opportunities Accentia has to offer.</p>
+    <button type="button" class="btn primary large" id="guest-signup-cta">
+      Sign up to explore more <i class="fas fa-arrow-right" aria-hidden="true"></i>
+    </button>
+  </section>
+</section>
+
+<!-- 2. ABOUT VIEW -->
+<section id="view-about" class="app-view">
+  <div class="page-hero about-hero">
+    <div class="about-hero-copy">
+      <div class="section-label"><i class="fas fa-building" aria-hidden="true"></i> About Accentia ProTechIT</div>
+      <h1>Building calm, practical career infrastructure.</h1>
+      <p class="subtitle">Accentia ProTechIT connects tech talent and employers while giving job seekers a clean repository for career files, notes, and application workflows.</p>
+    </div>
+    <figure class="about-hero-illustration" role="img" aria-label="Accentia connects job opportunities, a career repository, and a developer profile.">
+      <svg class="about-art-connectors" viewBox="0 0 440 300" aria-hidden="true" focusable="false">
+        <path d="M120 93c38 0 46 36 83 48m117-57c-37 0-46 36-83 48m-17 42v28" />
+        <circle cx="220" cy="141" r="5" />
+        <circle cx="220" cy="154" r="3" />
+      </svg>
+      <div class="about-art-card about-art-jobs">
+        <span class="about-art-icon"><i class="fas fa-briefcase" aria-hidden="true"></i></span>
+        <span><small>OPPORTUNITIES</small><strong>Find your next role</strong></span>
+      </div>
+      <div class="about-art-card about-art-vault">
+        <span class="about-art-icon"><i class="fas fa-folder-open" aria-hidden="true"></i></span>
+        <span><small>CAREER VAULT</small><strong>Keep it together</strong></span>
+      </div>
+      <div class="about-art-mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100" focusable="false"><use href="#accentia-brand-mark" /></svg>
+      </div>
+      <div class="about-art-card about-art-profile">
+        <span class="about-art-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+        <span><small>DEV CARD</small><strong>Show what you build</strong></span>
+      </div>
+      <figcaption class="about-art-caption">One platform. Your next step.</figcaption>
+    </figure>
+  </div>
+
+  <div class="section" style="padding-top:12px;">
+    <div class="usecase-grid">
+      <article class="usecase-card">
+        <div class="how-num">WHAT WE DO</div>
+        <h3>Jobs, Vault &amp; Workspace</h3>
+        <p>We combine open role discovery, saved-role tracking, a searchable document vault, and a lightweight task/notes workspace so candidates don't juggle scattered tools.</p>
+      </article>
+      <article class="usecase-card">
+        <div class="how-num">FOUNDER &amp; ORIGINS</div>
+        <h3>Founded by Schawnn Arm</h3>
+        <p>Founded with a focus on practical software and career access—starting from Cape Town and serving remote and global tech teams.</p>
+      </article>
+      <article class="usecase-card">
+        <div class="how-num">FOR EMPLOYERS</div>
+        <h3>Direct Business Listings</h3>
+        <p>Companies can publish Standard or Featured roles through our Business Pricing &amp; Banking flow to reach engineering, data, cloud, AI, and security talent.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. BUSINESS PRICING & BANKING VIEW -->
+<section id="view-pricing" class="app-view">
+  <div class="page-hero">
+    <div class="section-label"><i class="fas fa-landmark"></i> Employer Portal · Pricing &amp; Banking</div>
+    <h1>Business Pricing &amp; Direct Banking</h1>
+    <p class="subtitle">Select a listing plan below, transfer directly to Accentia ProTechIT's business account, and submit your job details.</p>
+  </div>
+
+  <div class="section" style="padding-top:10px;">
+    <div class="pricing-grid" style="margin-bottom:28px;">
+      <article class="pricing-card selected" data-plan="standard" data-price="R299 ($19)" data-label="Standard Listing (30 Days)">
+        <div class="badge">Standard · 30 Days</div>
+        <div class="price-tag">R299 <span>/ $19 per role</span></div>
+        <ul class="pricing-perks">
+          <li><i class="fas fa-check"></i> Live for 30 days on Find a job</li>
+          <li><i class="fas fa-check"></i> Searchable by role, stack &amp; location</li>
+          <li><i class="fas fa-check"></i> Direct apply link to your portal</li>
+        </ul>
+        <button type="button" class="btn secondary small select-plan-btn">Select Standard</button>
+      </article>
+
+      <article class="pricing-card" data-plan="featured" data-price="R699 ($45)" data-label="Featured Spotlight (30 Days)">
+        <div class="badge featured-badge">Featured · Top Placement</div>
+        <div class="price-tag">R699 <span>/ $45 per role</span></div>
+        <ul class="pricing-perks">
+          <li><i class="fas fa-check"></i> Pinned at the top under Featured First</li>
+          <li><i class="fas fa-check"></i> Highlighted card &amp; Featured badge</li>
+          <li><i class="fas fa-check"></i> Priority visibility for 30 days</li>
+        </ul>
+        <button type="button" class="btn primary small select-plan-btn">Select Featured</button>
+      </article>
+    </div>
+
+    <div class="contact-grid" style="padding:0;margin-bottom:40px;">
+      <div class="banking-box">
+        <div class="section-label" style="margin-bottom:6px;"><i class="fas fa-university"></i> Business Banking Details</div>
+        <h3 style="margin-bottom:10px;">Pay Directly to Accentia ProTechIT</h3>
+        <p style="color:var(--muted);font-size:0.86rem;margin-bottom:12px;">
+          Use your company name + role title as payment reference. <em>Note:</em> In this frontend preview, listings publish immediately on submit; wire a backend payment verification webhook in production before auto-approving paid orders.
+        </p>
+        <div class="info-row">
+          <span style="color:var(--muted);">Account Holder</span>
+          <span><strong>Accentia ProTechIT (Pty) Ltd</strong> <button type="button" class="copy-btn" onclick="copyText('Accentia ProTechIT (Pty) Ltd')">Copy</button></span>
+        </div>
+        <div class="info-row">
+          <span style="color:var(--muted);">Bank</span>
+          <span>FNB Business (South Africa) <button type="button" class="copy-btn" onclick="copyText('FNB Business')">Copy</button></span>
+        </div>
+        <div class="info-row">
+          <span style="color:var(--muted);">Account Number</span>
+          <span style="font-family:var(--font-mono);">63094817250 <button type="button" class="copy-btn" onclick="copyText('63094817250')">Copy</button></span>
+        </div>
+        <div class="info-row">
+          <span style="color:var(--muted);">Branch / SWIFT</span>
+          <span style="font-family:var(--font-mono);">250655 / FIRNZAJJ <button type="button" class="copy-btn" onclick="copyText('250655 / FIRNZAJJ')">Copy</button></span>
+        </div>
+      </div>
+
+      <div class="banking-box">
+        <div class="section-label" style="margin-bottom:6px;"><i class="fas fa-briefcase"></i> Job &amp; Payment Confirmation</div>
+        <h3 id="pricing-selected-summary" style="margin-bottom:12px;">Selected: Standard Listing (30 Days) — R299 ($19)</h3>
+        <form id="pricing-checkout-form" style="display:flex;flex-direction:column;gap:11px;">
+          <input class="input" type="text" id="bp-title" placeholder="Role title (e.g. Senior React Engineer)" required />
+          <div class="form-row">
+            <input class="input" type="text" id="bp-company" placeholder="Company name" required />
+            <input class="input" type="text" id="bp-location" placeholder="Location (e.g. Remote)" required />
+          </div>
+          <div class="form-row">
+            <select class="input" id="bp-category" aria-label="Job category">
+              <optgroup label="Technology">
+                <option value="dev">Software development</option>
+                <option value="ai">AI / ML</option>
+                <option value="devops">Cloud &amp; DevOps</option>
+                <option value="data">Data &amp; analytics</option>
+                <option value="cyber">Cybersecurity</option>
+              </optgroup>
+              <optgroup label="Other industries">
+                <option value="business">Business &amp; operations</option>
+                <option value="finance">Finance &amp; accounting</option>
+                <option value="healthcare">Healthcare &amp; life sciences</option>
+                <option value="education">Education &amp; training</option>
+                <option value="marketing">Marketing &amp; communications</option>
+                <option value="sales">Sales</option>
+                <option value="customer_service">Customer service</option>
+                <option value="design">Design &amp; creative</option>
+                <option value="engineering">Engineering</option>
+                <option value="trades">Skilled trades</option>
+                <option value="hospitality">Hospitality &amp; tourism</option>
+                <option value="logistics">Logistics &amp; supply chain</option>
+                <option value="legal">Legal &amp; compliance</option>
+                <option value="admin_hr">Administration &amp; HR</option>
+                <option value="public_service">Public service &amp; nonprofit</option>
+                <option value="other">Other</option>
+              </optgroup>
+            </select>
+            <select class="input" id="bp-level">
+              <option value="Mid">Mid-level</option>
+              <option value="Senior">Senior</option>
+              <option value="Junior">Junior</option>
+            </select>
+          </div>
+          <input class="input" type="text" id="bp-tags" placeholder="Skills/tags (comma-separated, e.g. React, TypeScript)" />
+          <input class="input" type="url" id="bp-link" placeholder="Application URL (https://...)" required />
+          <input class="input" type="text" id="bp-ref" placeholder="Payment reference / POP note (optional)" />
+          <textarea class="input" id="bp-desc" placeholder="Short role summary..." rows="3" required></textarea>
+          <button type="submit" class="btn primary" id="bp-submit-btn" style="justify-content:center;">
+            Confirm Payment &amp; Publish — R299 ($19)
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. VAULT VIEW -->
+<section id="view-vault" class="app-view">
+  <div class="page-hero" style="text-align:center;">
+    <div class="section-label" style="justify-content:center;">Your career toolkit · Document vault</div>
+    <h1>Your Career Repository</h1>
+    <p class="subtitle" style="margin:0 auto;">Keep a searchable list of your resumes, certificates, and portfolio documents in one place.</p>
+    <div class="upload-zone" id="upload-zone">
+      <input type="file" id="file-upload" multiple accept=".pdf,.doc,.docx,.odt,.txt,.png,.jpg,.jpeg" />
+      <div class="card-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+      <h3>Drop files here or click to upload</h3>
+      <p id="vault-storage-hint" style="color:var(--muted);font-size:0.88rem;">Demo only: names and sizes are saved in this browser; file contents are not uploaded.</p>
+    </div>
+  </div>
+
+  <div class="repo-toolbar">
+    <div class="search-bar" style="flex:1;min-width:220px;max-width:380px;">
+      <input type="text" id="vault-search" placeholder="Search your vault..." />
+      <button type="button" id="vault-search-btn"><i class="fas fa-search"></i></button>
+    </div>
+    <button type="button" class="btn secondary" id="new-folder-btn"><i class="fas fa-folder-plus"></i> New Folder</button>
+    <div class="stat-pill"><i class="fas fa-file" style="color:var(--primary)"></i> <span id="file-count">0</span> files</div>
+    <div class="stat-pill"><i class="fas fa-database" style="color:var(--primary)"></i> <span id="total-size">0 B</span></div>
+  </div>
+
+  <div class="repo-grid" id="repo-grid"></div>
+</section>
+
+<!-- 5. JOBS VIEW -->
+<section id="view-jobs" class="app-view">
+  <div class="page-hero">
+    <div class="section-label"><i class="fas fa-briefcase"></i> Accentia ProTechIT · Find work</div>
+    <h1>Find your next opportunity.</h1>
+    <p class="subtitle">Search real worldwide remote opportunities and approved employer listings across technology and other industries. Filter by role or location, then apply at the original source.</p>
+    <p class="tool-help">Live listings come from RemoteOK and Jobicy, alongside employer submissions reviewed by Accentia moderators. Sample jobs are never shown.</p>
+    <p class="tool-help" id="job-feed-status" role="status" aria-live="polite"></p>
+    <p class="tool-help" id="job-moderator-note" role="note" hidden>Moderator tools are enabled. Remove hides a live-feed job from Accentia for everyone, or closes an Accentia employer listing. The original source listing is not deleted.</p>
+    <details class="job-review-panel" id="job-review-panel" hidden>
+      <summary>Review pending employer listings <span class="job-review-count" id="job-review-count">0</span></summary>
+      <p class="tool-help">Approve genuine opportunities to publish them on Find Work, or reject spam and unsuitable submissions.</p>
+      <div class="job-review-list" id="job-review-list" aria-live="polite"></div>
+    </details>
+
+    <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;max-width:780px;">
+      <div class="search-bar" style="flex:1;min-width:230px;">
+        <input type="search" id="job-search" aria-label="Search jobs by role, skill, or company" placeholder="Role, skill, or company" />
+        <button type="button" id="job-search-btn"><i class="fas fa-search"></i></button>
+      </div>
+      <div class="search-bar" style="flex:0 1 180px;min-width:150px;">
+        <input type="search" id="job-location-search" aria-label="Filter jobs by country, city, or remote location" placeholder="Country, city, or remote" />
+      </div>
+      <button type="button" class="btn secondary" id="refresh-jobs-btn"><i class="fas fa-sync-alt"></i> Refresh</button>
+      <button type="button" class="btn primary" id="jobs-post-job-btn"><i class="fas fa-plus"></i> Post now</button>
+    </div>
+
+    <div class="filter-row">
+      <label for="job-category-filter" style="display:grid;gap:5px;width:min(100%,360px);font-size:0.82rem;color:var(--muted);">
+        Browse by industry
+        <select id="job-category-filter" class="input">
+          <option value="all">All industries</option>
+          <optgroup label="Technology">
+            <option value="ai">AI / ML</option>
+            <option value="dev">Software development</option>
+            <option value="devops">Cloud &amp; DevOps</option>
+            <option value="data">Data &amp; analytics</option>
+            <option value="cyber">Cybersecurity</option>
+          </optgroup>
+          <optgroup label="Other industries">
+            <option value="business">Business &amp; operations</option>
+            <option value="finance">Finance &amp; accounting</option>
+            <option value="healthcare">Healthcare &amp; life sciences</option>
+            <option value="education">Education &amp; training</option>
+            <option value="marketing">Marketing &amp; communications</option>
+            <option value="sales">Sales</option>
+            <option value="customer_service">Customer service</option>
+            <option value="design">Design &amp; creative</option>
+            <option value="engineering">Engineering</option>
+            <option value="trades">Skilled trades</option>
+            <option value="hospitality">Hospitality &amp; tourism</option>
+            <option value="logistics">Logistics &amp; supply chain</option>
+            <option value="legal">Legal &amp; compliance</option>
+            <option value="admin_hr">Administration &amp; HR</option>
+            <option value="public_service">Public service &amp; nonprofit</option>
+            <option value="other">Other</option>
+          </optgroup>
+          <option value="remote">Remote only</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="jobs-layout">
+    <aside>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Experience levels in results</div>
+        <div class="filter-option">Senior <span class="job-count-badge" id="cnt-sr">0</span></div>
+        <div class="filter-option">Mid-level <span class="job-count-badge" id="cnt-mid">0</span></div>
+        <div class="filter-option">Junior <span class="job-count-badge" id="cnt-jr">0</span></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Your saved roles</div>
+        <p style="font-size:0.88rem;color:var(--muted);" id="saved-jobs-summary">0 saved jobs</p>
+        <button type="button" class="how-link" id="show-saved-jobs" style="padding:0;border:0;background:none;cursor:pointer;">View saved roles <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </aside>
+
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <span id="results-count" style="font-family:var(--font-mono);font-size:0.82rem;color:var(--muted);"></span>
+        <select id="sort-select" class="input" style="width:auto;padding:8px 12px;">
+          <option value="recent">Featured First</option>
+          <option value="alpha">A → Z</option>
+        </select>
+      </div>
+      <div id="jobs-grid" class="jobs-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. WORKSPACE VIEW -->
+<section id="view-workspace" class="app-view">
+  <div class="page-hero" style="padding-bottom:16px;">
+    <div class="section-label"><i class="fas fa-layer-group"></i> Career tools · Workspace</div>
+    <h1>Project Workspace</h1>
+    <p class="subtitle">Manage tasks on your board and keep quick notes in one place.</p>
+    <div id="ws-session-bar" style="margin-top:12px;display:none;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span class="badge green" id="ws-user-badge">Signed in</span>
+      <button type="button" class="btn ghost small" id="ws-logout-btn">Log out</button>
+    </div>
+  </div>
+
+  <div class="ws-container">
+    <div class="ws-tabs">
+      <button type="button" class="ws-tab active" data-wstab="board">Task Board</button>
+      <button type="button" class="ws-tab" data-wstab="notes">Quick Notes</button>
+      <button type="button" class="ws-tab" data-wstab="applications">Applications</button>
+      <button type="button" class="ws-tab" data-wstab="forum">Developer Forum</button>
+      <button type="button" class="ws-tab" data-wstab="notifications">Notifications</button>
+      <button type="button" class="ws-tab" id="moderation-tab" data-wstab="moderation" hidden><i class="fas fa-shield-halved" aria-hidden="true"></i> Moderation</button>
+    </div>
+
+    <div class="ws-panel active" id="wspanel-board">
+      <form class="workspace-entry-form" id="add-task-form">
+        <input type="text" id="new-task-input" class="input" placeholder="New task title..." maxlength="160" aria-label="New task title" required />
+        <button type="submit" class="btn primary" id="add-task-btn"><i class="fas fa-plus"></i> Add Task</button>
+      </form>
+      <div class="board-grid" id="ws-board-grid"></div>
+    </div>
+
+    <div class="ws-panel" id="wspanel-notes">
+      <form class="workspace-entry-form" id="add-note-form">
+        <input type="text" id="new-note-title" class="input" placeholder="Note title..." maxlength="120" aria-label="Note title" />
+        <textarea id="new-note-body" class="input" placeholder="Note content..." maxlength="1200" aria-label="Note content" rows="2"></textarea>
+        <button type="submit" class="btn primary" id="add-note-btn"><i class="fas fa-plus"></i> Add Note</button>
+      </form>
+      <div class="notes-grid" id="ws-notes-grid"></div>
+    </div>
+
+    <div class="ws-panel" id="wspanel-applications">
+      <form class="workspace-entry-form" id="add-application-form">
+        <input type="text" id="application-role" class="input" placeholder="Job title..." maxlength="120" aria-label="Job title" required />
+        <input type="text" id="application-company" class="input" placeholder="Company..." maxlength="120" aria-label="Company" required />
+        <select id="application-status" class="input" aria-label="Application status">
+          <option value="interested">Interested</option>
+          <option value="applied">Applied</option>
+          <option value="interview">Interview</option>
+          <option value="offer">Offer</option>
+          <option value="rejected">Rejected</option>
+        </select>
+        <textarea id="application-notes" class="input" placeholder="Follow-up or interview notes..." maxlength="2000" rows="2" aria-label="Application notes"></textarea>
+        <button type="submit" class="btn primary"><i class="fas fa-plus"></i> Track application</button>
+      </form>
+      <div class="notes-grid" id="applications-grid"></div>
+    </div>
+
+    <div class="ws-panel" id="wspanel-forum">
+      <form class="devtool-card forum-composer" id="dev-forum-form">
+        <div>
+          <h2>Share a developer problem</h2>
+          <p class="tool-help">Ask a question, share a blocker, or start a technical discussion. Signed-in posts are shared after moderator approval.</p>
+        </div>
+        <label class="devtool-field" for="dev-forum-title">Topic
+          <input class="input" id="dev-forum-title" name="title" maxlength="120" placeholder="What are you working through?" required />
+        </label>
+        <label class="devtool-field" for="dev-forum-body">Details
+          <textarea class="input" id="dev-forum-body" name="body" maxlength="2000" rows="4" placeholder="Share the problem, what you tried, or the advice you need..." required></textarea>
+        </label>
+        <div class="devtool-actions">
+          <button type="submit" class="btn primary"><i class="fas fa-paper-plane"></i> Share with developers</button>
+        </div>
+        <p id="dev-forum-status" class="devtool-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="forum-feed" id="dev-forum-feed" aria-live="polite"></div>
+    </div>
+
+    <div class="ws-panel" id="wspanel-notifications">
+      <div class="devtool-card" style="margin-bottom:16px;">
+        <h2>Email notifications</h2>
+        <p id="notification-delivery-status" class="tool-help">Your preferences can be saved now. No emails are sent yet; delivery still needs an email provider and a secure server-side dispatcher/scheduler.</p>
+      </div>
+      <form class="devtool-card devtool-form" id="notification-preferences-form">
+        <label class="devtool-field" style="display:flex;align-items:center;gap:10px;">
+          <input type="checkbox" id="notify-forum-replies" />
+          Email me when someone replies to my discussion (after review)
+        </label>
+        <label class="devtool-field" style="display:flex;align-items:center;gap:10px;">
+          <input type="checkbox" id="notify-application-reminders" />
+          Send me a weekly follow-up reminder for applications marked Applied or Interview
+        </label>
+        <label class="devtool-field" for="job-digest-frequency">Matching job email frequency
+          <select class="input" id="job-digest-frequency">
+            <option value="off">Off</option>
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="instant">As soon as a matching role is approved</option>
+          </select>
+        </label>
+        <fieldset class="devtool-field" style="border:0;">
+          <legend>Job categories</legend>
+          <div class="job-category-options">
+            <label><input type="checkbox" name="job-category" value="ai" checked /> AI / ML</label>
+            <label><input type="checkbox" name="job-category" value="dev" checked /> Software development</label>
+            <label><input type="checkbox" name="job-category" value="devops" checked /> Cloud &amp; DevOps</label>
+            <label><input type="checkbox" name="job-category" value="data" checked /> Data &amp; analytics</label>
+            <label><input type="checkbox" name="job-category" value="cyber" checked /> Cybersecurity</label>
+            <label><input type="checkbox" name="job-category" value="business" checked /> Business &amp; operations</label>
+            <label><input type="checkbox" name="job-category" value="finance" checked /> Finance &amp; accounting</label>
+            <label><input type="checkbox" name="job-category" value="healthcare" checked /> Healthcare &amp; life sciences</label>
+            <label><input type="checkbox" name="job-category" value="education" checked /> Education &amp; training</label>
+            <label><input type="checkbox" name="job-category" value="marketing" checked /> Marketing &amp; communications</label>
+            <label><input type="checkbox" name="job-category" value="sales" checked /> Sales</label>
+            <label><input type="checkbox" name="job-category" value="customer_service" checked /> Customer service</label>
+            <label><input type="checkbox" name="job-category" value="design" checked /> Design &amp; creative</label>
+            <label><input type="checkbox" name="job-category" value="engineering" checked /> Engineering</label>
+            <label><input type="checkbox" name="job-category" value="trades" checked /> Skilled trades</label>
+            <label><input type="checkbox" name="job-category" value="hospitality" checked /> Hospitality &amp; tourism</label>
+            <label><input type="checkbox" name="job-category" value="logistics" checked /> Logistics &amp; supply chain</label>
+            <label><input type="checkbox" name="job-category" value="legal" checked /> Legal &amp; compliance</label>
+            <label><input type="checkbox" name="job-category" value="admin_hr" checked /> Administration &amp; HR</label>
+            <label><input type="checkbox" name="job-category" value="public_service" checked /> Public service &amp; nonprofit</label>
+            <label><input type="checkbox" name="job-category" value="other" checked /> Other</label>
+          </div>
+        </fieldset>
+        <label class="devtool-field" for="job-alert-location">Optional location filter
+          <input class="input" id="job-alert-location" maxlength="120" placeholder="Leave blank for any location" />
+        </label>
+        <div class="devtool-actions">
+          <button type="submit" class="btn primary"><i class="fas fa-save"></i> Save notification preferences</button>
+        </div>
+        <p id="notification-preferences-status" class="devtool-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="ws-panel" id="wspanel-moderation">
+      <div class="moderation-dashboard">
+        <div class="moderation-heading">
+          <div>
+            <div class="section-label"><i class="fas fa-shield-halved" aria-hidden="true"></i> Moderator tools</div>
+            <h2>Review Accentia content</h2>
+            <p class="tool-help">Review pending jobs, discussions, and replies; resolve reports with a documented reason. Every action is recorded.</p>
+          </div>
+          <button type="button" class="btn secondary small" id="moderation-refresh-btn"><i class="fas fa-rotate" aria-hidden="true"></i> Refresh queue</button>
+        </div>
+        <p class="devtool-status" id="moderation-status" role="status" aria-live="polite"></p>
+        <div class="moderation-counts" aria-label="Moderation queue totals">
+          <div class="moderation-count"><span id="moderation-jobs-count">0</span><small>Pending jobs</small></div>
+          <div class="moderation-count"><span id="moderation-posts-count">0</span><small>Pending discussions</small></div>
+          <div class="moderation-count"><span id="moderation-replies-count">0</span><small>Pending replies</small></div>
+          <div class="moderation-count"><span id="moderation-reports-count">0</span><small>Open reports</small></div>
+        </div>
+        <section class="moderation-section" aria-labelledby="moderation-jobs-heading">
+          <h3 id="moderation-jobs-heading">Employer listings</h3>
+          <div class="moderation-list" id="moderation-jobs-list"></div>
+        </section>
+        <section class="moderation-section" aria-labelledby="moderation-posts-heading">
+          <h3 id="moderation-posts-heading">Developer discussions</h3>
+          <div class="moderation-list" id="moderation-posts-list"></div>
+        </section>
+        <section class="moderation-section" aria-labelledby="moderation-replies-heading">
+          <h3 id="moderation-replies-heading">Discussion replies</h3>
+          <div class="moderation-list" id="moderation-replies-list"></div>
+        </section>
+        <section class="moderation-section" aria-labelledby="moderation-reports-heading">
+          <h3 id="moderation-reports-heading">User reports</h3>
+          <div class="moderation-list" id="moderation-reports-list"></div>
+        </section>
+        <section class="moderation-section" aria-labelledby="moderation-audit-heading">
+          <h3 id="moderation-audit-heading">Recent action history</h3>
+          <div class="moderation-audit-list" id="moderation-audit-list"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. DEVELOPER TOOLKIT VIEW -->
+<section id="view-devtools" class="app-view">
+  <div class="page-hero">
+    <div class="section-label"><i class="fas fa-code"></i> Accentia Dev Studio</div>
+    <h1>Build your next opportunity.</h1>
+    <p class="subtitle">Turn your skills into a polished profile, scaffold a project, and keep your coding edge sharp.</p>
+  </div>
+
+  <div class="toolkit-container">
+    <div class="toolkit-tabs" role="tablist" aria-label="Developer and career tools">
+      <button type="button" class="tool-tab" role="tab" id="tool-tab-resume" aria-controls="tool-panel-resume" aria-selected="true" data-devtool-tab="resume">Resume / Dev Card</button>
+      <button type="button" class="tool-tab" role="tab" id="tool-tab-assistant" aria-controls="tool-panel-assistant" aria-selected="false" data-devtool-tab="assistant">AI Assistant</button>
+      <button type="button" class="tool-tab" role="tab" id="tool-tab-stack" aria-controls="tool-panel-stack" aria-selected="false" data-devtool-tab="stack">Stack Generator</button>
+      <button type="button" class="tool-tab" role="tab" id="tool-tab-kata" aria-controls="tool-panel-kata" aria-selected="false" data-devtool-tab="kata">Daily Katas</button>
+      <button type="button" class="tool-tab" role="tab" id="tool-tab-sandbox" aria-controls="tool-panel-sandbox" aria-selected="false" data-devtool-tab="sandbox">Code Sandbox</button>
+      <button type="button" class="tool-tab" role="tab" id="tool-tab-backend" aria-controls="tool-panel-backend" aria-selected="false" data-devtool-tab="backend">Backend Lab</button>
+    </div>
+
+    <section class="devtool-panel active" id="tool-panel-resume" role="tabpanel" aria-labelledby="tool-tab-resume">
+      <div class="devtool-heading">
+        <h2>Interactive Resume / Dev Card Builder</h2>
+        <p>Fill in your details to preview a clean developer profile. Save it in this browser or download a standalone HTML card.</p>
+      </div>
+      <div class="resume-builder-layout">
+        <form class="devtool-card devtool-form" id="dev-profile-form">
+          <label class="devtool-field">Name
+            <input class="input" name="name" maxlength="70" placeholder="Your name" />
+          </label>
+          <label class="devtool-field">Role or headline
+            <input class="input" name="headline" maxlength="90" placeholder="Frontend Developer" />
+          </label>
+          <div class="form-row">
+            <label class="devtool-field">Location
+              <input class="input" name="location" maxlength="70" placeholder="Cape Town · Remote" />
+            </label>
+            <label class="devtool-field">Email
+              <input class="input" name="email" type="email" maxlength="120" placeholder="you@example.com" />
+            </label>
+          </div>
+          <label class="devtool-field">Professional summary
+            <textarea class="input" name="summary" maxlength="600" placeholder="A short introduction about what you build and the value you bring."></textarea>
+          </label>
+          <label class="devtool-field">Skills (comma-separated)
+            <input class="input" name="skills" maxlength="240" placeholder="TypeScript, React, Node.js" />
+          </label>
+          <div class="form-row">
+            <label class="devtool-field">GitHub URL
+              <input class="input" name="github" type="url" placeholder="https://github.com/you" />
+            </label>
+            <label class="devtool-field">Portfolio URL
+              <input class="input" name="portfolio" type="url" placeholder="https://your-site.dev" />
+            </label>
+          </div>
+          <label class="devtool-field">Featured project
+            <input class="input" name="project" maxlength="90" placeholder="What are you proud of building?" />
+          </label>
+          <label class="devtool-field">Project impact
+            <textarea class="input" name="projectSummary" maxlength="300" placeholder="What it does, the tools you used, or the result."></textarea>
+          </label>
+          <div class="devtool-actions">
+            <button type="submit" class="btn primary"><i class="fas fa-floppy-disk"></i> Save profile</button>
+            <button type="button" class="btn secondary" id="clear-dev-profile">Clear form</button>
+          </div>
+          <p class="tool-help">Profile data stays in this browser until you clear it.</p>
+        </form>
+
+        <div class="devtool-card">
+          <div class="resume-paper" id="dev-profile-preview"></div>
+          <div class="devtool-actions">
+            <button type="button" class="btn secondary" id="download-dev-profile"><i class="fas fa-download"></i> Download HTML card</button>
+          </div>
+          <p class="devtool-status" id="dev-profile-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="devtool-panel" id="tool-panel-assistant" role="tabpanel" aria-labelledby="tool-tab-assistant">
+      <div class="devtool-heading">
+        <h2>Career &amp; Code Assistant</h2>
+        <p>Get guided answers about your profile, project setup, job search, and coding practice.</p>
+      </div>
+      <div class="devtool-card assistant-tool-card">
+        <p class="tool-help">This browser-only preview uses guided responses and is not connected to a hosted AI model.</p>
+        <div class="assistant-tool-prompts">
+          <button type="button" class="btn secondary" data-ai-question="Open the resume builder">Help me build my dev profile</button>
+          <button type="button" class="btn secondary" data-ai-question="Open the stack generator">Suggest a project starter</button>
+          <button type="button" class="btn secondary" data-ai-question="Open today's coding challenge">Give me a coding warm-up</button>
+          <button type="button" class="btn secondary" data-ai-question="Open the code sandbox">Help me test a code idea</button>
+        </div>
+        <div class="devtool-actions">
+          <button type="button" class="btn primary" id="open-ai-assistant"><i class="fas fa-comment-dots"></i> Open Accentia Assistant</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="devtool-panel" id="tool-panel-stack" role="tabpanel" aria-labelledby="tool-tab-stack">
+      <div class="devtool-heading">
+        <h2>Tech Stack &amp; Boilerplate Generator</h2>
+        <p>Choose a practical starter and get setup commands plus small, editable example files.</p>
+      </div>
+      <div class="stack-layout">
+        <form class="devtool-card stack-controls" id="stack-generator-form">
+          <label class="devtool-field">Starter stack
+            <select class="input" id="stack-choice">
+              <option value="vite-react">React + Vite + TypeScript</option>
+              <option value="nextjs">Next.js + TypeScript</option>
+              <option value="node-express">Node.js + Express API</option>
+              <option value="fastapi">Python + FastAPI</option>
+            </select>
+          </label>
+          <label class="devtool-field">Project name
+            <input class="input" id="stack-project-name" maxlength="48" value="my-starter-app" />
+          </label>
+          <label class="devtool-field">Package manager
+            <select class="input" id="stack-package-manager">
+              <option value="npm">npm</option>
+              <option value="pnpm">pnpm</option>
+            </select>
+          </label>
+          <div class="devtool-actions">
+            <button type="submit" class="btn primary"><i class="fas fa-wand-magic-sparkles"></i> Generate starter</button>
+            <button type="button" class="btn secondary" id="copy-stack-commands">Copy commands</button>
+            <button type="button" class="btn secondary" id="download-stack-starter">Download starter notes</button>
+          </div>
+          <p class="devtool-status" id="stack-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="devtool-card">
+          <pre class="tool-output" id="stack-output" aria-live="polite">Choose a stack, then generate your starter.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="devtool-panel" id="tool-panel-kata" role="tabpanel" aria-labelledby="tool-tab-kata">
+      <div class="devtool-heading">
+        <h2>Daily Coding Challenge · Byte-Sized Kata</h2>
+        <p>A small daily exercise with instant sample tests. Progress is saved in this browser.</p>
+      </div>
+      <div class="kata-layout">
+        <div class="devtool-card">
+          <div class="section-label" id="kata-day-label">Today's challenge</div>
+          <h3 id="kata-title"></h3>
+          <p class="tool-help" id="kata-description"></p>
+          <div id="kata-test-cases"></div>
+          <p class="tool-help" id="kata-progress"></p>
+        </div>
+        <div class="devtool-card">
+          <label class="devtool-field" for="kata-editor">Write a function named <code>solve(input)</code>
+            <textarea class="input code-editor" id="kata-editor" spellcheck="false" autocapitalize="off"></textarea>
+          </label>
+          <div class="devtool-actions">
+            <button type="button" class="btn primary" id="run-kata-tests"><i class="fas fa-vial"></i> Run tests</button>
+            <button type="button" class="btn secondary" id="reset-kata-answer">Reset starter</button>
+          </div>
+          <p class="devtool-status" id="kata-status" role="status" aria-live="polite"></p>
+          <iframe id="kata-runner-frame" title="Isolated coding challenge test runner" sandbox="allow-scripts"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="devtool-panel" id="tool-panel-sandbox" role="tabpanel" aria-labelledby="tool-tab-sandbox">
+      <div class="devtool-heading">
+        <h2>Interactive Code Sandbox / Scratchpad</h2>
+        <p>Try HTML, CSS, and JavaScript together. Code runs in a restricted iframe with network access disabled.</p>
+      </div>
+      <div class="devtool-card">
+        <div class="code-editors">
+          <label class="devtool-field" for="sandbox-html">HTML
+            <textarea class="input code-editor" id="sandbox-html" spellcheck="false"><h1>Hello, developer!</h1>
+<p>Make a change and run the preview.</p></textarea>
+          </label>
+          <label class="devtool-field" for="sandbox-css">CSS
+            <textarea class="input code-editor" id="sandbox-css" spellcheck="false">body { font-family: system-ui; padding: 1.5rem; }
+h1 { color: #7c3aed; }</textarea>
+          </label>
+          <label class="devtool-field" for="sandbox-js">JavaScript
+            <textarea class="input code-editor" id="sandbox-js" spellcheck="false">console.log("Sandbox ready");</textarea>
+          </label>
+        </div>
+        <div class="devtool-actions">
+          <button type="button" class="btn primary" id="run-sandbox"><i class="fas fa-play"></i> Run preview</button>
+          <button type="button" class="btn secondary" id="reset-sandbox">Reset example</button>
+        </div>
+        <p class="devtool-status" id="sandbox-status" role="status" aria-live="polite"></p>
+        <iframe class="sandbox-preview-frame" id="sandbox-preview-frame" title="Sandboxed code preview" sandbox="allow-scripts"></iframe>
+        <div class="devtool-card" style="margin-top:12px;">
+          <strong>Console</strong>
+          <pre class="tool-output" id="sandbox-console" aria-live="polite">Run your code to see console output here.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="devtool-panel" id="tool-panel-backend" role="tabpanel" aria-labelledby="tool-tab-backend">
+      <div class="devtool-heading">
+        <h2>Backend Development Lab</h2>
+        <p>Explore APIs, databases, authentication, logs, and backend project starters in one hands-on workspace.</p>
+      </div>
+      <div class="backend-demo-notice" role="note">
+        <i class="fas fa-flask" aria-hidden="true"></i>
+        Browser demo only: requests and SQL run against local sample data. No server, real credentials, or external network calls are used.
+      </div>
+      <div class="backend-subtabs" role="tablist" aria-label="Backend lab modules">
+        <button type="button" class="tool-tab backend-subtab active" role="tab" id="backend-tab-api" aria-controls="backend-panel-api" aria-selected="true" data-backend-tab="api">API Playground</button>
+        <button type="button" class="tool-tab backend-subtab" role="tab" id="backend-tab-database" aria-controls="backend-panel-database" aria-selected="false" data-backend-tab="database">Database Studio</button>
+        <button type="button" class="tool-tab backend-subtab" role="tab" id="backend-tab-auth" aria-controls="backend-panel-auth" aria-selected="false" data-backend-tab="auth">Auth Sandbox</button>
+        <button type="button" class="tool-tab backend-subtab" role="tab" id="backend-tab-logs" aria-controls="backend-panel-logs" aria-selected="false" data-backend-tab="logs">Logs &amp; Debug</button>
+        <button type="button" class="tool-tab backend-subtab" role="tab" id="backend-tab-blueprints" aria-controls="backend-panel-blueprints" aria-selected="false" data-backend-tab="blueprints">Project Blueprints</button>
+      </div>
+
+      <div class="backend-subpanel active" id="backend-panel-api" role="tabpanel" aria-labelledby="backend-tab-api">
+        <div class="backend-grid">
+          <form class="devtool-card backend-form" id="backend-api-form">
+            <h3>Send a local API request</h3>
+            <p class="tool-help">Try GET, POST, PUT, or DELETE against the sample <code>/api/users</code> endpoint.</p>
+            <div class="backend-request-line">
+              <label class="devtool-field">Method
+                <select class="input" id="backend-api-method">
+                  <option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option>
+                </select>
+              </label>
+              <label class="devtool-field">Path
+                <input class="input" id="backend-api-path" value="/api/users" maxlength="120" spellcheck="false" />
+              </label>
+            </div>
+            <label class="devtool-field" for="backend-api-body">JSON body (POST / PUT)
+              <textarea class="input code-editor backend-code-input" id="backend-api-body" spellcheck="false">{
+  "name": "Katherine Johnson",
+  "email": "katherine@example.test"
+}</textarea>
+            </label>
+            <div class="devtool-actions">
+              <button type="submit" class="btn primary"><i class="fas fa-paper-plane" aria-hidden="true"></i> Send request</button>
+              <button type="button" class="btn secondary" id="backend-api-docs">Generate API docs</button>
+            </div>
+            <p class="devtool-status" id="backend-api-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="devtool-card">
+            <div class="backend-result-heading">
+              <h3>Response</h3>
+              <span class="backend-status-badge" id="backend-api-status-code">Ready</span>
+            </div>
+            <pre class="tool-output backend-output" id="backend-api-response" aria-live="polite">Send a request to inspect its status, response body, and simulated duration.</pre>
+            <h3 class="backend-output-title">OpenAPI documentation</h3>
+            <div class="devtool-actions">
+              <button type="button" class="btn secondary small" id="backend-copy-docs">Copy docs</button>
+              <button type="button" class="btn secondary small" id="backend-download-docs">Download JSON</button>
+            </div>
+            <pre class="tool-output backend-output" id="backend-api-doc-output">Generate the API docs to view the OpenAPI definition.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="backend-subpanel" id="backend-panel-database" role="tabpanel" aria-labelledby="backend-tab-database" hidden>
+        <div class="backend-grid">
+          <div class="devtool-card backend-form">
+            <h3>SQL practice</h3>
+            <p class="tool-help">Supported examples: SELECT with an optional equality filter, and INSERT. Queries are parsed locally; SQL is never sent to a server.</p>
+            <label class="devtool-field" for="backend-sql-editor">SQL query
+              <textarea class="input code-editor backend-code-input" id="backend-sql-editor" spellcheck="false">SELECT * FROM users;</textarea>
+            </label>
+            <div class="devtool-actions">
+              <button type="button" class="btn primary" id="backend-run-sql"><i class="fas fa-play" aria-hidden="true"></i> Run SQL</button>
+              <button type="button" class="btn secondary" data-backend-sql-example="filter">Load filter example</button>
+              <button type="button" class="btn secondary" data-backend-sql-example="insert">Load insert example</button>
+            </div>
+            <p class="devtool-status" id="backend-sql-status" role="status" aria-live="polite"></p>
+          </div>
+          <div class="devtool-card">
+            <h3>Query result</h3>
+            <pre class="tool-output backend-output" id="backend-sql-results" aria-live="polite">Run a query to inspect sample rows.</pre>
+            <h3 class="backend-output-title">Table designer</h3>
+            <form class="backend-form" id="backend-table-form">
+              <label class="devtool-field">Table name
+                <input class="input" id="backend-table-name" maxlength="32" placeholder="e.g. tasks" />
+              </label>
+              <label class="devtool-field">Columns (name:type)
+                <input class="input" id="backend-table-columns" maxlength="180" value="id:integer, title:text, done:boolean" />
+              </label>
+              <button type="submit" class="btn secondary">Create table</button>
+              <p class="devtool-status" id="backend-table-status" role="status" aria-live="polite"></p>
+            </form>
+            <div class="backend-table-list" id="backend-table-list" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="devtool-card backend-migrations">
+          <div>
+            <h3>Migration history</h3>
+            <p class="tool-help">Apply the sample migrations once each; they update the local schema and keep an applied-migration ledger.</p>
+          </div>
+          <div class="backend-migration-actions">
+            <button type="button" class="btn secondary" data-backend-migration="001-user-role">001 · Add user role</button>
+            <button type="button" class="btn secondary" data-backend-migration="002-audit-table">002 · Create audit table</button>
+            <button type="button" class="btn ghost" id="backend-reset-database">Reset sample data</button>
+          </div>
+          <p class="devtool-status" id="backend-migration-status" role="status" aria-live="polite"></p>
+          <ul class="backend-migration-list" id="backend-migration-list"></ul>
+        </div>
+      </div>
+
+      <div class="backend-subpanel" id="backend-panel-auth" role="tabpanel" aria-labelledby="backend-tab-auth" hidden>
+        <div class="backend-grid">
+          <div class="devtool-card backend-form">
+            <h3>Simulate a sign-in</h3>
+            <p class="tool-help">Use demo roles to see how sessions, tokens, and permissions differ. This does not sign you into Accentia.</p>
+            <label class="devtool-field">Demo role
+              <select class="input" id="backend-auth-role">
+                <option value="developer">Developer</option>
+                <option value="admin">Admin</option>
+                <option value="guest">Guest (signed out)</option>
+              </select>
+            </label>
+            <label class="devtool-field">Auth pattern
+              <select class="input" id="backend-auth-mode">
+                <option value="session">Session cookie</option>
+                <option value="jwt">JWT concept</option>
+              </select>
+            </label>
+            <div class="devtool-actions">
+              <button type="button" class="btn primary" id="backend-auth-login">Start demo session</button>
+              <button type="button" class="btn secondary" id="backend-auth-logout">Sign out</button>
+            </div>
+            <div class="backend-session-card" id="backend-auth-session" aria-live="polite"></div>
+            <label class="devtool-field" for="backend-auth-token">Illustrative token (not a real credential)
+              <textarea class="input code-editor backend-code-input" id="backend-auth-token" readonly></textarea>
+            </label>
+          </div>
+          <div class="devtool-card backend-form">
+            <h3>Check route permissions</h3>
+            <label class="devtool-field">Protected route
+              <select class="input" id="backend-auth-route">
+                <option value="/api/profile">GET /api/profile · signed in</option>
+                <option value="/api/projects">GET /api/projects · signed in</option>
+                <option value="/api/admin/users">GET /api/admin/users · admin only</option>
+              </select>
+            </label>
+            <button type="button" class="btn secondary" id="backend-auth-check">Check access</button>
+            <p class="devtool-status" id="backend-auth-status" role="status" aria-live="polite">Choose a route and check its access policy.</p>
+            <div class="backend-permission-table">
+              <div><strong>Permission</strong><strong>Guest</strong><strong>Developer</strong><strong>Admin</strong></div>
+              <div><span>View own profile</span><span>No</span><span>Yes</span><span>Yes</span></div>
+              <div><span>Manage projects</span><span>No</span><span>Yes</span><span>Yes</span></div>
+              <div><span>Manage users</span><span>No</span><span>No</span><span>Yes</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="backend-subpanel" id="backend-panel-logs" role="tabpanel" aria-labelledby="backend-tab-logs" hidden>
+        <div class="devtool-card">
+          <div class="backend-result-heading">
+            <div>
+              <h3>Request logs &amp; debugging</h3>
+              <p class="tool-help">API requests, SQL queries, migrations, and auth checks appear here with simulated timings.</p>
+            </div>
+            <div class="devtool-actions">
+              <button type="button" class="btn secondary small" id="backend-demo-error">Simulate 404</button>
+              <button type="button" class="btn ghost small" id="backend-clear-logs">Clear logs</button>
+            </div>
+          </div>
+          <ol class="backend-log-list" id="backend-log-list" aria-live="polite"></ol>
+        </div>
+      </div>
+
+      <div class="backend-subpanel" id="backend-panel-blueprints" role="tabpanel" aria-labelledby="backend-tab-blueprints" hidden>
+        <div class="backend-grid">
+          <form class="devtool-card backend-form" id="backend-blueprint-form">
+            <h3>Generate a backend starter</h3>
+            <label class="devtool-field">Framework
+              <select class="input" id="backend-blueprint-stack">
+                <option value="express">Node.js + Express</option>
+                <option value="fastapi">Python + FastAPI</option>
+                <option value="spring">Java + Spring Boot</option>
+              </select>
+            </label>
+            <label class="devtool-field">Project name
+              <input class="input" id="backend-blueprint-name" maxlength="48" value="my-backend-api" />
+            </label>
+            <label class="devtool-field">Project or repository URL (optional)
+              <input class="input" id="backend-blueprint-url" type="url" maxlength="240" placeholder="https://github.com/you/project" />
+            </label>
+            <div class="devtool-actions">
+              <button type="submit" class="btn primary">Generate blueprint</button>
+              <button type="button" class="btn secondary" id="backend-blueprint-download">Download files JSON</button>
+              <button type="button" class="btn secondary" id="backend-blueprint-showcase">Add to Dev Card</button>
+            </div>
+            <p class="devtool-status" id="backend-blueprint-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="devtool-card">
+            <h3>Starter preview</h3>
+            <pre class="tool-output backend-output" id="backend-blueprint-output" aria-live="polite">Choose a framework and generate a starter to preview its files.</pre>
+          </div>
+        </div>
+        <div class="devtool-card backend-saved-projects">
+          <h3>Backend projects on your Dev Card</h3>
+          <div id="backend-saved-projects-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- 8. CONTACT VIEW -->
+<section id="view-contact" class="app-view">
+  <div class="page-hero">
+    <div class="section-label">Get In Touch</div>
+    <h1>Contact Us</h1>
+    <p class="subtitle">Based in Cape Town and working globally. Copy an email address or send a message below.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div style="display:flex;flex-direction:column;gap:18px;">
+      <div class="contact-card">
+        <h3 style="margin-bottom:12px;"><i class="fas fa-envelope" style="color:var(--primary);margin-right:8px;"></i>Direct Email</h3>
+        <div class="email-row">
+          <span style="font-family:var(--font-mono);">Schawnnarm@gmail.com</span>
+          <button type="button" class="copy-btn" onclick="copyText('Schawnnarm@gmail.com')">Copy</button>
+        </div>
+        <div class="email-row">
+          <span style="font-family:var(--font-mono);">schawnnaraj@gmail.com</span>
+          <button type="button" class="copy-btn" onclick="copyText('schawnnaraj@gmail.com')">Copy</button>
+        </div>
+        <div class="email-row">
+          <span style="font-family:var(--font-mono);">sammjiri@gmail.com</span>
+          <button type="button" class="copy-btn" onclick="copyText('sammjiri@gmail.com')">Copy</button>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <h3 style="margin-bottom:10px;"><i class="fas fa-circle-info" style="color:var(--primary);margin-right:8px;"></i>Office Info</h3>
+        <div class="info-row"><span style="color:var(--muted);">Response Time</span><span class="badge green">Within 24h</span></div>
+        <div class="info-row"><span style="color:var(--muted);">Location</span><span>Cape Town, South Africa</span></div>
+        <div class="info-row"><span style="color:var(--muted);">Hours</span><span>Mon – Fri, 9am – 6pm SAST</span></div>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <h3 style="margin-bottom:6px;"><i class="fas fa-paper-plane" style="color:var(--primary);margin-right:8px;"></i>Send a Message</h3>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:16px;">Messages are securely saved to Accentia. Urgent support messages are forwarded to the team inbox when email delivery is configured.</p>
+      <form class="contact-form" id="contact-form">
+        <div class="form-row">
+          <input class="input" type="text" name="name" maxlength="100" placeholder="Your name" required />
+          <input class="input" type="email" name="email" maxlength="254" placeholder="your@email.com" required />
+        </div>
+        <select class="input" name="subject" required>
+          <option value="General Inquiry">General Inquiry</option>
+          <option value="Vault Support">Vault Support</option>
+          <option value="Job Board">Job Board</option>
+          <option value="Partnership">Partnership</option>
+          <option value="Urgent Support">Urgent Support</option>
+        </select>
+        <div class="contact-honeypot" aria-hidden="true">
+          <label for="contact-website">Leave this field empty</label>
+          <input id="contact-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+        <textarea class="input" name="message" minlength="10" maxlength="5000" placeholder="Your message..." rows="5" required></textarea>
+        <button type="submit" class="btn primary" style="justify-content:center;">Send Message <i class="fas fa-paper-plane"></i></button>
+        <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="logo-title" style="margin-bottom:10px;">
+        <svg class="accentia-mark" viewBox="0 0 100 100" role="img" aria-label="Accentia logo for information technology, coding, repositories and careers">
+          <use href="#accentia-brand-mark" />
+        </svg>
+        <span class="brand-wordmark">Accentia <strong>ProTechIT</strong></span>
+      </div>
+      <p style="color:var(--muted);font-size:0.9rem;">Discover your next role and keep your career search moving.</p>
+    </div>
+    <div class="footer-platform-links">
+      <div class="footer-heading">Platform</div>
+      <a class="footer-link" role="button" tabindex="0" onclick="showView('home')" onkeydown="handleLinkKey(event, () => showView('home'))">Home</a>
+      <a class="footer-link" role="button" tabindex="0" onclick="showView('about')" onkeydown="handleLinkKey(event, () => showView('about'))">About</a>
+      <a class="footer-link" role="button" tabindex="0" onclick="showView('jobs')" onkeydown="handleLinkKey(event, () => showView('jobs'))">Find a job</a>
+      <a class="footer-link" role="button" tabindex="0" onclick="showView('vault')" onkeydown="handleLinkKey(event, () => showView('vault'))">Open Vault</a>
+      <a class="footer-link" role="button" tabindex="0" onclick="showView('workspace')" onkeydown="handleLinkKey(event, () => showView('workspace'))">Workspace</a>
+      <a class="footer-link" role="button" tabindex="0" onclick="showView('devtools')" onkeydown="handleLinkKey(event, () => showView('devtools'))">Dev Studio</a>
+    </div>
+    <div>
+      <div class="footer-heading">Support &amp; Business</div>
+      <a class="footer-link" role="button" tabindex="0" onclick="openPostNow()" onkeydown="handleLinkKey(event, () => openPostNow())">Post now (Pricing &amp; Banking)</a>
+      <a class="footer-link" role="button" tabindex="0" onclick="showView('contact')" onkeydown="handleLinkKey(event, () => showView('contact'))">Contact Us</a>
+      <a class="footer-link" role="button" tabindex="0" id="footer-auth-link" onkeydown="handleLinkKey(event, () => openAuthModal('login'))">Sign Up / Login</a>
+      <button class="footer-link" type="button" id="cookie-settings-link" style="background:none;border:0;padding:0;font:inherit;text-align:left;">Cookie &amp; storage notice</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Accentia ProTechIT. All rights reserved.</span>
+    <div class="social-links">
+      <a href="https://github.com" target="_blank" rel="noopener" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://twitter.com" target="_blank" rel="noopener" class="social-link" title="X / Twitter"><i class="fab fa-x-twitter"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- AI INQUIRY AGENT -->
+<div id="ai-agent-root">
+  <div class="ai-panel" id="ai-panel" role="dialog" aria-label="Accentia AI Assistant">
+    <div class="ai-panel-header">
+      <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:500;font-size:0.9rem;">
+        <i class="fas fa-robot" style="color:var(--primary);"></i> Accentia AI Assistant
+      </div>
+      <button type="button" id="ai-close-btn" aria-label="Close AI Assistant" style="background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;">×</button>
+    </div>
+    <div class="ai-messages" id="ai-messages">
+      <div class="ai-msg bot">Hi! I can guide you through jobs, your Dev Card, project starters, daily katas, the code sandbox, and Accentia tools. This local preview uses guided replies and is not connected to a hosted AI model.</div>
+    </div>
+    <div class="ai-quick-prompts">
+      <button type="button" class="ai-chip" data-q="What does Accentia do?">About Accentia</button>
+      <button type="button" class="ai-chip" data-q="How does pricing and banking work?">Pricing &amp; Banking</button>
+      <button type="button" class="ai-chip" data-q="How do I find remote jobs?">Find remote jobs</button>
+      <button type="button" class="ai-chip" data-q="Open the resume builder">Build my dev profile</button>
+      <button type="button" class="ai-chip" data-q="Open the stack generator">Generate a project starter</button>
+      <button type="button" class="ai-chip" data-q="Open today's coding challenge">Try a daily kata</button>
+      <button type="button" class="ai-chip" data-q="Open the code sandbox">Open the code sandbox</button>
+    </div>
+    <form class="ai-form" id="ai-form">
+      <input type="text" id="ai-input" placeholder="Ask a question..." aria-label="Ask Accentia AI Assistant" required />
+      <button type="submit" class="btn primary small"><i class="fas fa-paper-plane"></i></button>
+    </form>
+  </div>
+  <button type="button" class="ai-fab" id="ai-fab" aria-label="Ask ProTechIT AI" aria-expanded="false" aria-controls="ai-panel">
+    <i class="fas fa-comment-dots" aria-hidden="true"></i> Ask ProTechIT AI
+  </button>
+</div>
+
+<!-- SIGN UP / LOGIN MODAL -->
+<div id="auth-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="auth-modal-close" aria-label="Close">×</button>
+    <div class="auth-mode-switch" role="tablist">
+      <button type="button" class="auth-mode-btn active" id="mode-login-btn" data-mode="login">Log In</button>
+      <button type="button" class="auth-mode-btn" id="mode-signup-btn" data-mode="signup">Sign Up</button>
+    </div>
+    <h2 id="auth-modal-title" style="margin-bottom:6px;">Welcome back</h2>
+    <p id="auth-modal-sub" style="color:var(--muted);font-size:0.88rem;margin-bottom:16px;">Log in to save your local session in this browser.</p>
+    <form id="auth-form" style="display:flex;flex-direction:column;gap:12px;">
+      <input class="input" type="text" id="auth-name" placeholder="Full name" style="display:none;" />
+      <input class="input" type="email" id="auth-email" placeholder="you@example.com" required />
+      <input class="input" type="password" id="auth-pass" placeholder="Password" required />
+      <button type="submit" class="btn primary" id="auth-submit-btn" style="justify-content:center;">Log In</button>
+    </form>
+  </div>
+</div>
+
+<aside class="cookie-notice" id="cookie-notice" role="region" aria-labelledby="cookie-notice-title" aria-describedby="cookie-notice-text">
+  <div>
+    <h2 id="cookie-notice-title">Cookie &amp; storage notice</h2>
+    <p id="cookie-notice-text">Accentia uses essential browser storage to keep you signed in and remember preferences and workspace data. These features require this storage. We do not currently use analytics or advertising cookies.</p>
+  </div>
+  <button type="button" class="btn primary" id="cookie-notice-accept">Continue with essential storage</button>
+</aside>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
